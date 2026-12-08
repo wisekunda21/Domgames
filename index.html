@@ -235,6 +235,7 @@ button,.hgo,.top #snd,.top #inst,.top #theme{border-radius:3px;letter-spacing:.0
 
         <div class="tiles" id="tiles">
           <button class="tile" id="t-fight" onclick="location.href='street-legends.html'" data-cat="fighting" data-n="street legends fighting championship"><span class="art" data-slot="fight"><em class="nw">New</em><i class="go"></i></span><b>Street Legends</b><small>Fighters, records & titles</small></button>
+          <button class="tile ad" id="t-lusaka" onclick="location.href='lusaka-hustle.html'" data-cat="openworld" data-n="lusaka hustle wisdom zambia open world driving jobs shops city"><span class="art"><img class="cv" alt="" loading="lazy" src="assets/lusaka/city-cover.jpg"><span class="adt"><em>DOM Original</em><strong>Lusaka Hustle</strong><small>Open-world city life</small></span><i class="go"></i></span><b>Lusaka Hustle</b></button>
           <button class="tile ad" id="t-casino" onclick="location.href='dom-after-dark/casino-royale.html'" data-cat="afterdark" data-n="after dark casino blackjack roulette slots poker royale"><span class="art"><img class="cv" alt="" loading="lazy" src="dom-after-dark/assets/casino-keyart.jpg"><span class="adt"><em>01 / After Dark</em><strong>Casino Royale</strong><small>Blackjack · Roulette · Slots</small></span><i class="go"></i></span><b>Casino Royale</b></button>
           <button class="tile ad" id="t-horror" onclick="location.href='dom-after-dark/midnight-escape.html'" data-cat="afterdark" data-n="after dark horror midnight escape survival"><span class="art"><img class="cv" alt="" loading="lazy" src="dom-after-dark/assets/horror-keyart.jpg"><span class="adt"><em>02 / After Dark</em><strong>Midnight: The Escape</strong><small>Survival horror</small></span><i class="go"></i></span><b>Midnight: The Escape</b></button>
           <button class="tile ad" id="t-racing" onclick="location.href='dom-after-dark/dom-underground.html'" data-cat="afterdark" data-n="after dark racing underground cars nitro"><span class="art"><img class="cv" alt="" loading="lazy" src="dom-after-dark/assets/racing-keyart.jpg"><span class="adt"><em>03 / After Dark</em><strong>DOM Underground</strong><small>Street racing career</small></span><i class="go"></i></span><b>DOM Underground</b></button>
@@ -1007,7 +1008,7 @@ window.__show=show;
   document.querySelectorAll('i.go,i.ar').forEach(function(el){el.innerHTML=ARROW});
 
   // categories + search
-  var CATS=[['all','All games'],['afterdark','After Dark'],['fighting','Fighting'],['arcade','Arcade'],['table','Table games'],['words','Word games'],['ranks','Rankings']];
+  var CATS=[['all','All games'],['openworld','Open world'],['afterdark','After Dark'],['fighting','Fighting'],['arcade','Arcade'],['table','Table games'],['words','Word games'],['ranks','Rankings']];
   var tiles=[].slice.call(document.querySelectorAll('#tiles .tile'));
   var catBox=document.getElementById('cats'),q=document.getElementById('q'),none=document.getElementById('none');
   var cat='all';

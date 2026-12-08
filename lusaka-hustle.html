@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17211e"><title>Lusaka Hustle — DOM Games</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/lusaka/hustle.css">
+</head>
+<body data-state="loading">
+<main id="game"><canvas id="view" aria-label="Lusaka Hustle 3D city"></canvas></main>
+<header id="topbar"><a class="dom" href="index.html" aria-label="DOM Games home"><i></i><b>DOM</b><span>GAMES</span></a><span class="top-divider"></span><span id="area">LUSAKA</span><div class="right"><span class="money" id="cash">K 250</span><button id="settingsBtn" class="square" aria-label="Pause and open field guide" title="Field guide"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
+<section id="intro" aria-labelledby="intro-title"><div class="cover-grad"></div><div class="intro-copy"><div class="eyebrow"><i></i> DOM Originals <span>/</span> Open world</div><h1 id="intro-title">LUSAKA<br><em>HUSTLE.</em></h1><p>One sedan, a parcel on Cairo Road, and a city of people with work for Wisdom.</p><button class="primary" id="start" disabled>Opening the city</button><small id="boot" role="status">Loading streets, vehicles and characters…</small><a class="return" href="index.html">Back to DOM Games</a></div></section>
+<section id="hud" hidden aria-label="City dashboard">
+ <div class="assignment"><div class="eyebrow" id="missionNo">First day</div><strong id="missionTitle">A quick favour</strong><span id="missionText"></span></div>
+ <button id="miniBtn" aria-label="Open city map" title="City map (M)"><canvas id="minimap" width="322" height="240"></canvas><span id="map-foot">CITY MAP <kbd>M</kbd></span></button>
+ <div id="vitals"><span class="eyebrow" id="mode">On foot</span><strong id="readout">WISDOM</strong><span id="meterName">Stamina</span><span class="meter"><i id="meter"></i></span></div>
+ <div id="prompt" hidden><kbd id="prompt-key">F</kbd><span id="prompt-label"></span></div>
+ <div class="desktop-controls"><button data-act="jobs">Jobs <kbd>J</kbd></button><button data-act="bag">Bag <kbd>B</kbd></button><button data-act="camera">Camera <kbd>C</kbd></button></div>
+ <div id="mobile"><div id="stick" role="group" aria-label="Movement joystick"><i id="thumb"></i></div><div class="mobile-right">
+ <button data-act="interact" id="mobileEnter">Vehicle / talk</button><button data-act="business" id="mobileF">Interact</button>
+ <button data-act="camera">Camera</button><button data-hold="sprint" class="foot-control">Sprint</button>
+ <button class="car-control" data-act="lights" id="headlights" aria-pressed="false">Lights</button><button class="car-control" data-hold="handbrake">Handbrake</button><button class="car-control" data-hold="brake">Brake / Rev</button><button class="car-control accelerator" data-hold="gas">Gas</button>
+ </div></div>
+</section>
+<div id="toast" role="status"></div>
+<dialog id="menu" aria-labelledby="menu-title"><div class="menu-head"><div class="eyebrow"><i></i> Wisdom <span>/</span> Field guide</div><button class="square" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><h2 id="menu-title"></h2><nav id="tabs" aria-label="Field guide tabs"></nav><div id="menu-body"></div><div class="feedback" id="feedback" role="status"></div></dialog>
+<noscript>Enable JavaScript to play Lusaka Hustle. <a href="index.html">Back to DOM Games</a></noscript>
+<script>
+if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{configurable:true,writable:true,value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n];}});}
+(function(){var d=document.getElementById('menu');if(d.showModal)return;d.classList.add('no-dialog');d.showModal=function(){d.setAttribute('open','');};d.close=function(){d.removeAttribute('open');};})();
+window.__lusakaError=function(error){console.error('Lusaka Hustle:',error);document.body.dataset.state='loading';document.getElementById('intro').hidden=false;document.getElementById('boot').textContent='The city could not open. Check your connection and reload.';var s=document.getElementById('start');s.textContent='Reload city';s.disabled=false;s.onclick=function(){location.reload();};};
+</script>
+<script src="assets/lusaka/lusaka.ios15.js" onerror="__lusakaError(new Error('game file missing'))"></script></body></html>
