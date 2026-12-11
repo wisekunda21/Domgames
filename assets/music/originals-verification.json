@@ -1,0 +1,54 @@
+{
+  "description": "Reference hashes and durations measured directly from the seven supplied originals before integration. No conversion, trimming, normalization, retagging, or fades were applied.",
+  "tracks": [
+    {
+      "id": "original-01",
+      "filename": "AUDIO-2025-09-25-19-42-07.mp3",
+      "bytes": 6816958,
+      "sha256": "7893ce339fb7b558f4ed418b380f7b1bf9cd5df6a92eaf6dea73992e621e7e75",
+      "durationSeconds": 170.396735
+    },
+    {
+      "id": "original-02",
+      "filename": "AUDIO-2026-01-25-09-55-20.mp3",
+      "bytes": 7597497,
+      "sha256": "a27dde28a0d010dd88a527f0c69a484d58d70ca22bc0fadd2c9ec1a1d5b888f8",
+      "durationSeconds": 189.910204
+    },
+    {
+      "id": "original-03",
+      "filename": "AUDIO-2026-08-31-08-29-22.mp3",
+      "bytes": 7415685,
+      "sha256": "2088160898ed7b1e63677302b037b7139d957b060500ac523e9805f078e5ccd6",
+      "durationSeconds": 185.364898
+    },
+    {
+      "id": "original-04",
+      "filename": "AUDIO-2026-11-20-23-01-59.mp3",
+      "bytes": 6976827,
+      "sha256": "826abc961757975ac76133f26daa10e58d7702190cb43992603c512dd0160125",
+      "durationSeconds": 174.393469
+    },
+    {
+      "id": "original-05",
+      "filename": "AUDIO-2026-11-20-23-01-61.mp3",
+      "bytes": 6930852,
+      "sha256": "7065b607f4ea7acb528bb5986fc3ea20b5812971455aecbfb07c219a3a20d3c0",
+      "durationSeconds": 173.244082
+    },
+    {
+      "id": "original-06",
+      "filename": "The one who will love u .mp3",
+      "bytes": 6557823,
+      "sha256": "f109c3cd8c4cea631bbd4b940e8f183b38ba1f443c82d82a244c38aeabb35f85",
+      "durationSeconds": 163.918367
+    },
+    {
+      "id": "original-07",
+      "filename": "What love can do .mp3",
+      "bytes": 6801285,
+      "sha256": "678bf86826755149df5f94989f9ff0c2756efc37ca5433777719c0022ac425f3",
+      "durationSeconds": 170.004898
+    }
+  ]
+}

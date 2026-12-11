@@ -27,7 +27,7 @@ button{font:inherit;font-weight:700;color:var(--on);background:var(--gold);borde
 button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-[data-back],.hand button:not(.ucard),.opts button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+[data-back],.bar [data-dom-music-toggle]:not(#_),.hand button:not(.ucard),.opts button{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .hidden{display:none}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .stat{font-weight:700}.stat.on{background:var(--gold);color:var(--on);padding:0 8px;border-radius:6px}
@@ -346,7 +346,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
       <input id="q" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games"><kbd>/</kbd>
     </label>
     <div class="tools">
-      <button id="theme" type="button">Theme: Green</button><button id="snd" type="button">Sound: on</button><button id="inst" type="button" class="hidden">Install app</button>
+      <button id="theme" type="button">Theme: Green</button><button id="snd" type="button">Sound: on</button><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button id="inst" type="button" class="hidden">Install app</button>
       <button id="prof" type="button" class="profile" aria-label="Player profile and rankings" title="Profile and rankings"><span class="av" id="avatar">P</span><span class="pn" id="pname">Player</span></button>
     </div>
   </div>
@@ -417,8 +417,8 @@ i.go svg{width:22px;height:22px;margin-left:2px}
 
   <section class="card hidden" id="soccer">
     <div class="bar"><h2>Superstar FC</h2><button data-back>Back</button></div>
-    <div class="bar"><span class="stat" id="ss">Lusaka Rovers 0 - 0 Northgate FC</span><span><button id="sfs">Full screen</button> <button id="sgo">Play computer</button></span></div>
-    <div class="bar opt"><select id="sfm"></select><select id="slen"><option value="10800">3 min match</option><option value="21600" selected>6 min match</option><option value="32400">9 min match</option></select><button id="sonl">Play online</button><button id="scr">Manager career</button><button id="sgfx">Graphics: auto</button><select id="smus"><option value="off">Music: off</option><option value="beat">Music: stadium beat</option><option value="own">Music: my own song</option></select><input type="file" id="sfile" accept="audio/*" class="hidden"></div>
+    <div class="bar"><span class="stat" id="ss">Lusaka Rovers 0 - 0 Northgate FC</span><span><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button> <button id="sfs">Full screen</button> <button id="sgo">Play computer</button></span></div>
+    <div class="bar opt"><select id="sfm"></select><select id="slen"><option value="10800">3 min match</option><option value="21600" selected>6 min match</option><option value="32400">9 min match</option></select><button id="sonl">Play online</button><button id="scr">Manager career</button><button id="sgfx">Graphics: auto</button></div>
     <label class="help opt"><input type="checkbox" id="sauto" checked style="width:auto"> Full screen at kick off</label>
     <div id="spre" class="hidden opt"><div class="bar"><select id="spme"></select><span class="help">vs</span><select id="spop"></select><select id="spdf"><option value=".85">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option></select></div><div class="bar"><span class="help">Formation and match length are in the menus above.</span><button id="spgo">Kick off</button></div></div>
     <div id="snet" class="hidden opt"></div>
@@ -432,7 +432,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="street">
-    <div class="bar"><h2>Street Kings</h2><button data-back>Back</button></div>
+    <div class="bar"><h2>Street Kings</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
     <div class="bar"><span class="stat" id="sts">Kalingalinga Kings 0 - 0 Concrete FC</span><button id="stgo">Kick off</button></div>
     <div class="bar"><select id="stme"></select><span class="help">vs</span><select id="stop"></select></div>
     <canvas id="stc" width="420" height="300" style="max-width:520px"></canvas>
@@ -451,7 +451,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="chase">
-    <div class="bar"><h2>Neon Chase</h2><button data-back>Back</button></div>
+    <div class="bar"><h2>Neon Chase</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
     <div class="bar"><span class="stat">Score <span id="cs">0</span></span><span class="stat">Level <span id="clv" class="nclv">1</span></span><span class="stat">Best <span id="cb">0</span></span><span><button id="cpause" disabled>Pause</button> <button id="cgo">Start</button></span></div>
     <div class="ncwrap"><canvas id="cc" width="480" height="480"></canvas></div>
     <p class="help">Arrow keys / WASD, or drag on the board. Coins score 1, cyan bonus coins score 3. Chasers get faster and new types join: hunters, flankers that cut you off, and dashers that charge. Grab power-ups: Shield, Freeze, Magnet, Surge. P pauses.</p>
@@ -459,7 +459,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="draft">
-    <div class="bar"><h2>Draft Masters</h2><button data-back>Back</button></div>
+    <div class="bar"><h2>Draft Masters</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
     <div class="bar"><span class="stat" id="dyou">You are white</span><span class="dctl"><select id="ddiff" aria-label="Computer level"><option value="easy">Easy</option><option value="med" selected>Medium</option><option value="hard">Hard</option></select><button id="dhint">Hint</button><button id="dundo">Undo</button><button id="dgo">New game</button></span></div>
     <div id="dnet"></div>
     <div class="dinfo"><span id="dcap1"></span><span id="dturn"></span><span id="dcap2"></span></div>
@@ -469,7 +469,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="cards">
-    <div class="bar"><h2>Card Clash</h2><button data-back>Back</button></div>
+    <div class="bar"><h2>Card Clash</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
     <div class="bar"><span class="stat">Match the colour or the symbol</span><button id="ugo">New game</button></div>
     <div id="unet"></div>
     <div id="cu"></div>
@@ -477,7 +477,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="ghost">
-    <div class="bar"><h2>Last Letter</h2><button data-back>Back</button></div>
+    <div class="bar"><h2>Last Letter</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
     <div class="bar"><span class="stat">Take turns adding a letter</span><button id="gnew">New game</button></div>
     <div id="gnet"></div>
     <p class="rule" id="gs" style="font-size:44px;letter-spacing:.25em;text-align:center">...</p>
@@ -499,6 +499,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
 
 </main>
 
+<script src="music-player.js"></script>
 <script src="faces.js"></script>
 <script src="footsprites.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -519,15 +520,11 @@ function best(){
 let AC=null,muted=store('pa-mute')==='1';
 function sfx(n){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const T={kick:[[200,.06,'square']],goal:[[523,.12],[659,.12],[784,.25]],win:[[523,.15],[659,.15],[784,.15],[1046,.35]],lose:[[330,.2],[262,.2],[196,.4]],tap:[[440,.04]]}[n]||[];let t=AC.currentTime;T.forEach(a=>{const o=AC.createOscillator(),g=AC.createGain();o.type=a[2]||'sine';o.frequency.value=a[0];g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+a[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+a[1]);t+=a[1]})}catch(e){}}
 const LOW=/Android [1-5]\.|OS ([1-9]|1[0-2])_/.test(navigator.userAgent)||(navigator.hardwareConcurrency||8)<=4;
-let mus=null,musT=0;
-function tone(f,d,ty,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function music(m){clearInterval(musT);if(mus){mus.pause();mus=null}
-  if(m==='beat'){let i=0;musT=setInterval(()=>{if(muted)return;tone([110,110,147,165,110,110,196,165][i%8],.2,'sawtooth',.04);if(i%2===0)tone(60,.12,'sine',.15);if(i%4===3)tone(900,.04,'square',.03);i++},280)}}
 function stopAll(){clearInterval(loopId);timers.forEach(clearTimeout);timers=[]}
 function loop(fn){clearInterval(loopId);loopId=setInterval(()=>{if(fn()===false)clearInterval(loopId)},16)}
 function idle(id,t){const c=$(id),g=c.getContext('2d');g.fillStyle='#15161a';g.fillRect(0,0,c.width,c.height);g.fillStyle='#f2f2f4';g.font='700 24px sans-serif';g.textAlign='center';g.fillText(t,c.width/2,c.height/2)}
 function show(id){
-  stopAll();netClose();NETW.on=false;current=id;music('off');$('#smus').value='off';$('#soccer').classList.remove('fs');$('#sfs').textContent='Full screen';
+  stopAll();netClose();NETW.on=false;current=id;if(id&&id!=='board')DOMMusic.start(id);else DOMMusic.stop();$('#soccer').classList.remove('fs');$('#sfs').textContent='Full screen';
   $$('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));
   $('#menu').classList.toggle('hidden',!!id);best();
   if(id==='soccer')idle('#sc','Press Kick off');
@@ -670,8 +667,6 @@ const SQ=(net,x)=>{if($('#sauto').checked&&!$('#soccer').classList.contains('fs'
 $('#sgo').onclick=()=>{if(NETW.on){if(!NETW.host)return;netSend({t:'go'});SQ('host')}else{prefill();$('#spre').classList.toggle('hidden')}};
 $('#sonl').onclick=()=>$('#snet').classList.toggle('hidden');
 $('#sgfx').onclick=()=>{const g=(store('pa-gfx')||(LOW?'low':'high'))==='low'?'high':'low';store('pa-gfx',g);$('#sgfx').textContent='Graphics: '+g};
-$('#smus').onchange=e=>{music(e.target.value);if(e.target.value==='own')$('#sfile').click()};
-$('#sfile').onchange=e=>{const f=e.target.files[0];if(f){if(mus)mus.pause();mus=new Audio(URL.createObjectURL(f));mus.loop=true;mus.play().catch(()=>{})}};
 const FM={'4-4-2':[4,4,2],'4-3-3':[4,3,3],'3-5-2':[3,5,2],'4-2-3-1':[4,2,3,1],'5-3-2':[5,3,2],'3-4-3':[3,4,3]};
 $('#sfm').innerHTML=Object.keys(FM).map(k=>'<option>'+k+'</option>').join('');
 $('#sfs').onclick=()=>{const on=$('#soccer').classList.toggle('fs');try{if(on){const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{});screen.orientation.lock('landscape').catch(()=>{})}else{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock()}}catch(e){}$('#sfs').textContent=on?'Exit full screen':'Full screen'};

@@ -136,7 +136,7 @@
       <div id="md"><button data-m="quick">Quick fight</button><button data-m="tower">Tower</button><button data-m="title" style="display:none">Title bout</button></div>
       <div id="df"><button data-d="normal">Normal</button><button data-d="hard">Hard</button><button data-d="difficult">Difficult</button></div>
       <div id="sg"></div>
-      <div id="opts"><button id="bSound">Sound: On</button></div>
+      <div id="opts"><button id="bSound">Sound: On</button><button data-dom-music-toggle aria-pressed="true">Music: on</button></div>
       <p class="mv">Keys: WASD/arrows move, S crouch, J punch (chain 3), K kick, L grab, U weapon, I block, O pick up / throw, H special when the blue meter is full. Crouch + J uppercut, crouch + K sweep. Tower mode picks its own stages.</p>
       <div id="grid"></div>
       <button id="go">Fight</button>
@@ -150,14 +150,15 @@
         <button id="again">Rematch</button>
         <button id="change" class="alt">Change fighter</button>
         <button class="alt" onclick="location.href='street-legends.html'">Street Legends lobby</button>
-        <button class="alt" onclick="location.href='index.html'">Back to DOM Games</button>
+        <button class="alt" onclick="location.href='index.html'">Back to DOM Games</button><button class="alt" data-dom-music-toggle aria-pressed="true">Music: on</button>
       </div>
     </div>
   </div>
 
-  <div id="ctl"><div id="dp"><i></i></div><div id="ab"><button data-k="pp">Punch</button><button data-k="kp">Kick</button><button data-k="gr">Grab</button><button data-k="wp">Weapon</button><button data-k="b">Block</button><button data-k="us">Pick / Throw</button><button data-k="sp" class="spb">Special</button></div><button id="mute">Sound on</button></div>
+  <div id="ctl"><div id="dp"><i></i></div><div id="ab"><button data-k="pp">Punch</button><button data-k="kp">Kick</button><button data-k="gr">Grab</button><button data-k="wp">Weapon</button><button data-k="b">Block</button><button data-k="us">Pick / Throw</button><button data-k="sp" class="spb">Special</button></div><button id="mute">Sound on</button><button data-dom-music-toggle aria-pressed="true" style="position:absolute;left:50%;bottom:40px;transform:translateX(-50%);pointer-events:auto;touch-action:manipulation;background:rgba(10,14,24,.7);color:white;border:1px solid #777;border-radius:999px;padding:5px 14px;font:700 11px system-ui">Music: on</button></div>
   <div id="rot">Rotate your phone to landscape</div>
 
+  <script src="music-player.js" data-game="fight"></script>
   <script src="faces.js"></script>
   <script>
   (function () {

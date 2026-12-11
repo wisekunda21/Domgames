@@ -23,7 +23,7 @@ fetch('assets/after-dark.css').then(r=>r.ok?r.text():'').then(css=>{
 <header class="mast">
   <a class="wordmark" href="../index.html" aria-label="DOM Games homepage"><i aria-hidden="true"></i><b>DOM</b><span>GAMES</span></a>
   <a class="hub" href="dom-after-dark.html">After Dark <span class="external-arrow" aria-hidden="true"></span></a>
-  <div class="utility"><span class="wallet"><small>Credits</small> <b id="wallet">—</b> <em>CR</em></span><button class="icon" id="settings" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9M11 4v6m-4 4v6" /></svg></button></div>
+  <div class="utility"><button class="small" data-dom-music-toggle aria-pressed="true">Music: on</button><span class="wallet"><small>Credits</small> <b id="wallet">—</b> <em>CR</em></span><button class="icon" id="settings" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9M11 4v6m-4 4v6" /></svg></button></div>
 </header>
 <main id="front">
   <section class="intro" id="intro">
@@ -51,7 +51,7 @@ fetch('assets/after-dark.css').then(r=>r.ok?r.text():'').then(css=>{
   <div id="banner" hidden><b id="banner-title"></b><span id="banner-sub"></span></div>
   <div class="dash"><div class="speed"><b id="speed">0</b><span>KM/H</span><i>G <strong id="gear">1</strong></i></div>
     <div class="meter"><label>Nitro</label><span><i id="nitro-bar"></i></span></div><div class="meter health"><label>Body</label><span><i id="body-bar"></i></span></div><small id="hud-credits"></small></div>
-  <div class="race-tools"><button id="camera" class="small">Camera <kbd>C</kbd></button></div>
+  <div class="race-tools"><button class="small" data-dom-music-toggle aria-pressed="true">Music: on</button> <button id="camera" class="small">Camera <kbd>C</kbd></button></div>
   <div id="touch" aria-label="Touch driving controls">
     <div id="wheel" role="slider" tabindex="0" aria-label="Steering wheel. Drag left or right." aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span id="wheel-ring"><i></i><b></b></span></div>
     <div class="pedals"><button data-pedal="handbrake" class="minor">Drift</button><button data-pedal="nitro" class="minor">Nitro</button><button data-pedal="brake">Brake</button><button data-pedal="throttle">Gas</button></div>
@@ -62,6 +62,7 @@ fetch('assets/after-dark.css').then(r=>r.ok?r.text():'').then(css=>{
  <h2 id="panel-title"></h2><div id="panel-body"></div><p class="feedback" id="feedback" role="status"></p>
 </dialog>
 <noscript>This racer needs JavaScript. <a href="dom-after-dark.html">Return to After Dark</a></noscript>
+<script src="../music-player.js" data-game="dom-underground"></script>
 <script type="module">
 const status=document.getElementById('boot-status');
 try {

@@ -8,7 +8,7 @@
 </head>
 <body data-state="loading">
 <main id="game"><canvas id="view" aria-label="Lusaka Hustle 3D city"></canvas></main>
-<header id="topbar"><a class="dom" href="index.html" aria-label="DOM Games home"><i></i><b>DOM</b><span>GAMES</span></a><span class="top-divider"></span><span id="area">LUSAKA</span><div class="right"><span class="money" id="cash">K 250</span><button id="settingsBtn" class="square" aria-label="Pause and open field guide" title="Field guide"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
+<header id="topbar"><a class="dom" href="index.html" aria-label="DOM Games home"><i></i><b>DOM</b><span>GAMES</span></a><span class="top-divider"></span><span id="area">LUSAKA</span><div class="right"><button data-dom-music-toggle aria-pressed="true" style="font:600 12px system-ui;white-space:nowrap;border:1px solid #62706b;border-radius:8px;color:#fff;background:#17211e;padding:7px 9px">Music: on</button><span class="money" id="cash">K 250</span><button id="settingsBtn" class="square" aria-label="Pause and open field guide" title="Field guide"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
 <section id="intro" aria-labelledby="intro-title"><div class="cover-grad"></div><div class="intro-copy"><div class="eyebrow"><i></i> DOM Originals <span>/</span> Open world</div><h1 id="intro-title">LUSAKA<br><em>HUSTLE.</em></h1><p>One sedan, a parcel on Cairo Road, and a city of people with work for Wisdom.</p><button class="primary" id="start" disabled>Opening the city</button><small id="boot" role="status">Loading streets, vehicles and characters…</small><a class="return" href="index.html">Back to DOM Games</a></div></section>
 <section id="hud" hidden aria-label="City dashboard">
  <div class="assignment"><div class="eyebrow" id="missionNo">First day</div><strong id="missionTitle">A quick favour</strong><span id="missionText"></span></div>
@@ -25,6 +25,7 @@
 <div id="toast" role="status"></div>
 <dialog id="menu" aria-labelledby="menu-title"><div class="menu-head"><div class="eyebrow"><i></i> Wisdom <span>/</span> Field guide</div><button class="square" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><h2 id="menu-title"></h2><nav id="tabs" aria-label="Field guide tabs"></nav><div id="menu-body"></div><div class="feedback" id="feedback" role="status"></div></dialog>
 <noscript>Enable JavaScript to play Lusaka Hustle. <a href="index.html">Back to DOM Games</a></noscript>
+<script src="music-player.js" data-game="lusaka-hustle"></script>
 <script>
 if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{configurable:true,writable:true,value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n];}});}
 (function(){var d=document.getElementById('menu');if(d.showModal)return;d.classList.add('no-dialog');d.showModal=function(){d.setAttribute('open','');};d.close=function(){d.removeAttribute('open');};})();

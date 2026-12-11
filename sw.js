@@ -1,6 +1,6 @@
 // The scope is part of the cache name because multiple Pages projects may share one origin.
 const ROOT = self.registration.scope;
-const CACHE = 'dom-games-underground-v15-' + new URL(ROOT).pathname;
+const CACHE = 'dom-games-underground-v19-' + new URL(ROOT).pathname;
 // All After Dark files sit in two flat folders: dom-after-dark/ and dom-after-dark/assets/.
 const AD = 'dom-after-dark/';
 const AS = AD + 'assets/';
@@ -9,7 +9,7 @@ const assetFiles = ['after-dark.css','common.js','game.css','main.js','controls.
   'EffectComposer.js','MaskPass.js','OutputPass.js','Pass.js','RenderPass.js','ShaderPass.js','UnrealBloomPass.js',
   'CopyShader.js','LuminosityHighPassShader.js','OutputShader.js','BufferGeometryUtils.js',
   'barlow-condensed-extrabold.ttf','racing-keyart.jpg'];
-const required = ['./','index.html','manifest.webmanifest',AD+'dom-after-dark.html',AD+'dom-underground.html',...assetFiles.map(n=>AS+n)];
+const required = ['./','index.html','manifest.webmanifest','music-player.js','assets/music/tracks.json',AD+'dom-after-dark.html',AD+'dom-underground.html',...assetFiles.map(n=>AS+n)];
 const optional = [
   'lusaka-hustle.html','assets/lusaka/lusaka.ios15.js','assets/lusaka/hustle.css','assets/lusaka/city-cover.jpg','assets/lusaka/fonts/barlow-condensed-extrabold.ttf','assets/lusaka/people/wisdom.glb','assets/lusaka/people/resident-clerk.glb','assets/lusaka/people/resident-f.glb','assets/lusaka/people/resident-f2.glb','assets/lusaka/people/resident-m.glb','assets/lusaka/people/resident-work.glb',
   'street-legends.html','fight.html','faces.js','footsprites.js','icon-192.png','icon-512.png','apple-touch-icon.png',
