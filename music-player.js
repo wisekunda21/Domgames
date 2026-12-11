@@ -311,6 +311,8 @@
     var ownerKey = storageKey + ':owner', tabId = Math.random().toString(36).slice(2);
     var storage;
     try { storage = win.localStorage; } catch (_) { try { storage = win.sessionStorage; } catch (_) {} }
+    // data-quiet: no "Tap for music" button; music starts silently on the visitor's first tap, click or key press.
+    var quiet = script.dataset.quiet !== undefined;
     var player = null, activeGame = null, loadError = false;
     var state = { active: false, enabled: read(storage, storageKey + ':enabled') !== 'false', status: 'idle', track: null, availableCount: 0 };
 
@@ -329,11 +331,11 @@
     function render(next) {
       if (next) state = next;
       // Visible in every game while the browser is waiting for a tap, even in full screen.
-      float.hidden = !(state.active && state.enabled && state.status === 'blocked');
+      float.hidden = quiet || !(state.active && state.enabled && state.status === 'blocked');
       var host = doc.fullscreenElement || doc.body;
       if (float.parentNode !== host) host.appendChild(float);
       doc.querySelectorAll('[data-dom-music-toggle]').forEach(function (button) {
-        var label = !state.enabled ? 'Music: off' : state.status === 'blocked' ? 'Tap for music' :
+        var label = !state.enabled ? 'Music: off' : state.status === 'blocked' ? (quiet ? 'Music: on' : 'Tap for music') :
           state.status === 'unavailable' ? 'Music unavailable' : state.status === 'loading' ? 'Music: loading' : 'Music: on';
         button.textContent = label;
         button.setAttribute('aria-pressed', String(state.enabled));
