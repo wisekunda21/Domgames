@@ -41,7 +41,7 @@ The manifest and validation report record the measured duration of each installe
 
 ## Playback behaviour
 
-- Opening a playable game selects a song from the saved shuffled queue.
+- Music plays on menus and title screens only. It stops when gameplay starts (a match, a race, a city session, a game on the main page) so only game sounds and voices remain. Opening a menu selects a song from the saved shuffled queue.
 - One music track plays at a time. When it ends, another track starts automatically.
 - Every available song gets a turn before any song repeats. The complete release shuffles all 19 recordings together. A new shuffle cycle cannot start with the song that just finished.
 - Exiting a game stops and unloads its music immediately.

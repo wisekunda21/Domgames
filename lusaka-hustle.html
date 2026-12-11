@@ -26,6 +26,7 @@
 <dialog id="menu" aria-labelledby="menu-title"><div class="menu-head"><div class="eyebrow"><i></i> Wisdom <span>/</span> Field guide</div><button class="square" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><h2 id="menu-title"></h2><nav id="tabs" aria-label="Field guide tabs"></nav><div id="menu-body"></div><div class="feedback" id="feedback" role="status"></div></dialog>
 <noscript>Enable JavaScript to play Lusaka Hustle. <a href="index.html">Back to DOM Games</a></noscript>
 <script src="music-player.js" data-game="lusaka-hustle"></script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#start');if(!b||b.disabled)return;if(window.DOMMusic)DOMMusic.stop();document.querySelectorAll('[data-dom-music-toggle]').forEach(function(x){x.style.display='none'});},true);</script>
 <script>
 if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{configurable:true,writable:true,value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n];}});}
 (function(){var d=document.getElementById('menu');if(d.showModal)return;d.classList.add('no-dialog');d.showModal=function(){d.setAttribute('open','');};d.close=function(){d.removeAttribute('open');};})();

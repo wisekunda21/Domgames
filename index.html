@@ -415,7 +415,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
 
   <section class="card hidden" id="soccer">
     <div class="bar"><h2>Superstar FC</h2><button data-back>Back</button></div>
-    <div class="bar"><span class="stat" id="ss">Lusaka Rovers 0 - 0 Northgate FC</span><span><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button> <button id="sfs">Full screen</button> <button id="sgo">Play computer</button></span></div>
+    <div class="bar"><span class="stat" id="ss">Lusaka Rovers 0 - 0 Northgate FC</span><span><button id="sfs">Full screen</button> <button id="sgo">Play computer</button></span></div>
     <div class="bar opt"><select id="sfm"></select><select id="slen"><option value="10800">3 min match</option><option value="21600" selected>6 min match</option><option value="32400">9 min match</option></select><button id="sonl">Play online</button><button id="scr">Manager career</button><button id="sgfx">Graphics: auto</button></div>
     <label class="help opt"><input type="checkbox" id="sauto" checked style="width:auto"> Full screen at kick off</label>
     <div id="spre" class="hidden opt"><div class="bar"><select id="spme"></select><span class="help">vs</span><select id="spop"></select><select id="spdf"><option value=".85">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option></select></div><div class="bar"><span class="help">Formation and match length are in the menus above.</span><button id="spgo">Kick off</button></div></div>
@@ -430,7 +430,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="street">
-    <div class="bar"><h2>Street Kings</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
+    <div class="bar"><h2>Street Kings</h2><button data-back>Back</button></div>
     <div class="bar"><span class="stat" id="sts">Kalingalinga Kings 0 - 0 Concrete FC</span><button id="stgo">Kick off</button></div>
     <div class="bar"><select id="stme"></select><span class="help">vs</span><select id="stop"></select></div>
     <canvas id="stc" width="420" height="300" style="max-width:520px"></canvas>
@@ -449,7 +449,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="chase">
-    <div class="bar"><h2>Neon Chase</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
+    <div class="bar"><h2>Neon Chase</h2><button data-back>Back</button></div>
     <div class="bar"><span class="stat">Score <span id="cs">0</span></span><span class="stat">Level <span id="clv" class="nclv">1</span></span><span class="stat">Best <span id="cb">0</span></span><span><button id="cpause" disabled>Pause</button> <button id="cgo">Start</button></span></div>
     <div class="ncwrap"><canvas id="cc" width="480" height="480"></canvas></div>
     <p class="help">Arrow keys / WASD, or drag on the board. Coins score 1, cyan bonus coins score 3. Chasers get faster and new types join: hunters, flankers that cut you off, and dashers that charge. Grab power-ups: Shield, Freeze, Magnet, Surge. P pauses.</p>
@@ -457,7 +457,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="draft">
-    <div class="bar"><h2>Draft Masters</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
+    <div class="bar"><h2>Draft Masters</h2><button data-back>Back</button></div>
     <div class="bar"><span class="stat" id="dyou">You are white</span><span class="dctl"><select id="ddiff" aria-label="Computer level"><option value="easy">Easy</option><option value="med" selected>Medium</option><option value="hard">Hard</option></select><button id="dhint">Hint</button><button id="dundo">Undo</button><button id="dgo">New game</button></span></div>
     <div id="dnet"></div>
     <div class="dinfo"><span id="dcap1"></span><span id="dturn"></span><span id="dcap2"></span></div>
@@ -467,7 +467,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="cards">
-    <div class="bar"><h2>Card Clash</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
+    <div class="bar"><h2>Card Clash</h2><button data-back>Back</button></div>
     <div class="bar"><span class="stat">Match the colour or the symbol</span><button id="ugo">New game</button></div>
     <div id="unet"></div>
     <div id="cu"></div>
@@ -475,7 +475,7 @@ i.go svg{width:22px;height:22px;margin-left:2px}
   </section>
 
   <section class="card hidden" id="ghost">
-    <div class="bar"><h2>Last Letter</h2><button type="button" data-dom-music-toggle aria-pressed="true">Music: on</button><button data-back>Back</button></div>
+    <div class="bar"><h2>Last Letter</h2><button data-back>Back</button></div>
     <div class="bar"><span class="stat">Take turns adding a letter</span><button id="gnew">New game</button></div>
     <div id="gnet"></div>
     <p class="rule" id="gs" style="font-size:44px;letter-spacing:.25em;text-align:center">...</p>
@@ -522,7 +522,7 @@ function stopAll(){clearInterval(loopId);timers.forEach(clearTimeout);timers=[]}
 function loop(fn){clearInterval(loopId);loopId=setInterval(()=>{if(fn()===false)clearInterval(loopId)},16)}
 function idle(id,t){const c=$(id),g=c.getContext('2d');g.fillStyle='#15161a';g.fillRect(0,0,c.width,c.height);g.fillStyle='#f2f2f4';g.font='700 24px sans-serif';g.textAlign='center';g.fillText(t,c.width/2,c.height/2)}
 function show(id){
-  stopAll();netClose();NETW.on=false;current=id;DOMMusic.start('site');$('#soccer').classList.remove('fs');$('#sfs').textContent='Full screen';
+  stopAll();netClose();NETW.on=false;current=id;if(id)DOMMusic.stop();else DOMMusic.start('site');$('#soccer').classList.remove('fs');$('#sfs').textContent='Full screen';
   $$('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));
   $('#menu').classList.toggle('hidden',!!id);best();
   if(id==='soccer')idle('#sc','Press Kick off');
