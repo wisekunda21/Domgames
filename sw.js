@@ -1,6 +1,6 @@
 // The scope is part of the cache name because multiple Pages projects may share one origin.
 const ROOT = self.registration.scope;
-const CACHE = 'dom-games-underground-v20-' + new URL(ROOT).pathname;
+const CACHE = 'dom-games-underground-v21-' + new URL(ROOT).pathname;
 // All After Dark files sit in two flat folders: dom-after-dark/ and dom-after-dark/assets/.
 const AD = 'dom-after-dark/';
 const AS = AD + 'assets/';
@@ -13,8 +13,6 @@ const required = ['./','index.html','manifest.webmanifest','music-player.js','as
 const optional = [
   'lusaka-hustle.html','assets/lusaka/lusaka.ios15.js','assets/lusaka/hustle.css','assets/lusaka/city-cover.jpg','assets/lusaka/fonts/barlow-condensed-extrabold.ttf','assets/lusaka/people/wisdom.glb','assets/lusaka/people/resident-clerk.glb','assets/lusaka/people/resident-f.glb','assets/lusaka/people/resident-f2.glb','assets/lusaka/people/resident-m.glb','assets/lusaka/people/resident-work.glb',
   'street-legends.html','fight.html','faces.js','footsprites.js','icon-192.png','icon-512.png','apple-touch-icon.png',
-  ...['great-heist','highway-pursuit'].map(n=>AD+n+'.html'),
-  ...['heist','highway'].map(n=>AS+n+'-keyart.jpg'),
   ...['coupe','hatch','muscle','supercar'].map(n=>AS+n+'.glb'),
   AS+'CREDITS.md',AS+'model-credits.json',AS+'font-OFL.txt',AS+'three-LICENSE.txt'];
 // Street Legends arena sprites and lobby faces (optional, so a missing file never blocks install).
