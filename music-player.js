@@ -75,6 +75,17 @@
       this.lastId = id;
       return true;
     }
+    // A song that was offered but never played (autoplay blocked, page left) stays at the front of the
+    // saved queue. A new visit mixes the unplayed songs again so it does not open with the same one.
+    reshuffleUnplayed() {
+      if (this.remaining.length < 2) return;
+      var first = this.remaining[0];
+      this.remaining = shuffle(this.remaining, this.random);
+      if (this.remaining[0] === first) {
+        var j = 1 + Math.min(this.remaining.length - 2, Math.floor(this.random() * (this.remaining.length - 1)));
+        this.remaining[0] = this.remaining[j]; this.remaining[j] = first;
+      }
+    }
     take() { var id = this.peek(); if (id !== null) this.commit(id); return id; }
     snapshot() {
       return { version: 1, ids: this.ids.slice(), remaining: this.remaining.slice(), played: this.played.slice(), lastId: this.lastId, cycle: this.cycle };
@@ -203,6 +214,7 @@
       this.enabled = read(this.storage, this.storageKey + ':enabled') === null ? this.enabled :
         read(this.storage, this.storageKey + ':enabled') !== 'false';
       this._refreshBag();
+      this.bag.reshuffleUnplayed();
       if (!this.enabled) { this._notify('muted'); return Promise.resolve(false); }
       return this._next();
     }
