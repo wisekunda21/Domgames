@@ -51,7 +51,7 @@ fetch('assets/after-dark.css').then(r=>r.ok?r.text():'').then(css=>{
   <div id="banner" hidden><b id="banner-title"></b><span id="banner-sub"></span></div>
   <div class="dash"><div class="speed"><b id="speed">0</b><span>KM/H</span><i>G <strong id="gear">1</strong></i></div>
     <div class="meter"><label>Nitro</label><span><i id="nitro-bar"></i></span></div><div class="meter health"><label>Body</label><span><i id="body-bar"></i></span></div><small id="hud-credits"></small></div>
-  <div class="race-tools"><button class="small" data-dom-music-toggle aria-pressed="true">Music: on</button> <button id="camera" class="small">Camera <kbd>C</kbd></button></div>
+  <div class="race-tools"><button id="camera" class="small">Camera <kbd>C</kbd></button></div>
   <div id="touch" aria-label="Touch driving controls">
     <div id="wheel" role="slider" tabindex="0" aria-label="Steering wheel. Drag left or right." aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span id="wheel-ring"><i></i><b></b></span></div>
     <div class="pedals"><button data-pedal="handbrake" class="minor">Drift</button><button data-pedal="nitro" class="minor">Nitro</button><button data-pedal="brake">Brake</button><button data-pedal="throttle">Gas</button></div>
@@ -63,6 +63,7 @@ fetch('assets/after-dark.css').then(r=>r.ok?r.text():'').then(css=>{
 </dialog>
 <noscript>This racer needs JavaScript. <a href="dom-after-dark.html">Return to After Dark</a></noscript>
 <script src="../music-player.js" data-game="dom-underground"></script>
+<script>(function(){var b=document.body;function sync(){var m=b.dataset.mode;if(!window.DOMMusic||m==='boot')return;if(m==='title'){if(!DOMMusic.status().active)DOMMusic.start('dom-underground');}else if(DOMMusic.status().active)DOMMusic.stop();}new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['data-mode']});sync();})();</script>
 <script type="module">
 const status=document.getElementById('boot-status');
 try {
