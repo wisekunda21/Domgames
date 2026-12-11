@@ -524,7 +524,7 @@ function stopAll(){clearInterval(loopId);timers.forEach(clearTimeout);timers=[]}
 function loop(fn){clearInterval(loopId);loopId=setInterval(()=>{if(fn()===false)clearInterval(loopId)},16)}
 function idle(id,t){const c=$(id),g=c.getContext('2d');g.fillStyle='#15161a';g.fillRect(0,0,c.width,c.height);g.fillStyle='#f2f2f4';g.font='700 24px sans-serif';g.textAlign='center';g.fillText(t,c.width/2,c.height/2)}
 function show(id){
-  stopAll();netClose();NETW.on=false;current=id;if(id&&id!=='board')DOMMusic.start(id);else DOMMusic.stop();$('#soccer').classList.remove('fs');$('#sfs').textContent='Full screen';
+  stopAll();netClose();NETW.on=false;current=id;DOMMusic.start('site');$('#soccer').classList.remove('fs');$('#sfs').textContent='Full screen';
   $$('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));
   $('#menu').classList.toggle('hidden',!!id);best();
   if(id==='soccer')idle('#sc','Press Kick off');
@@ -537,6 +537,8 @@ function show(id){
 }
 $$('[data-game]').forEach(b=>b.onclick=()=>{sfx('tap');show(b.dataset.game)});
 $('#snd').textContent='Sound: '+(muted?'off':'on');
+// Start the soundtrack as soon as the site opens. If the browser blocks autoplay, the first tap, click or key press starts it.
+DOMMusic.start('site');
 $('#snd').onclick=()=>{muted=!muted;store('pa-mute',muted?'1':'0');$('#snd').textContent='Sound: '+(muted?'off':'on');sfx('tap')};
 $$('[data-back]').forEach(b=>b.onclick=()=>show(null));
 

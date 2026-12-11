@@ -1,6 +1,6 @@
 // The scope is part of the cache name because multiple Pages projects may share one origin.
 const ROOT = self.registration.scope;
-const CACHE = 'dom-games-underground-v19-' + new URL(ROOT).pathname;
+const CACHE = 'dom-games-underground-v20-' + new URL(ROOT).pathname;
 // All After Dark files sit in two flat folders: dom-after-dark/ and dom-after-dark/assets/.
 const AD = 'dom-after-dark/';
 const AS = AD + 'assets/';
