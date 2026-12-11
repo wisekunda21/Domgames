@@ -264,7 +264,7 @@ export function boot() {
     if(cmd==='select'&&CARS.find(c=>c.id===preview)?.unlock<=save.cleared.length){save.selectedCar=preview;store();renderTitle();garage();}
     if(cmd==='paint'){save.paint=val;store();world.setGarage(preview,save.paint);garage(true);}
     if(cmd==='upgrade'&&buyUpgrade(save,val)){renderTitle();garage(true);$('feedback').textContent=upgradeNames[val]+' upgraded to level '+save.upgrades[val]+'.';}
-    if(cmd==='quality'){redraw=true;save.settings.graphics=val;world.setQuality(val.toLowerCase());store();openSettings(true);}
+    if(cmd==='quality'){redraw=true;save.settings.graphics=val;store();openSettings(true);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!disposed)world.setQuality(val.toLowerCase());}));}
     if(cmd==='sound'){save.settings.sound=!save.settings.sound;audio.setEnabled(save.settings.sound);if(save.settings.sound) audio.unlock();store();openSettings(true);}
     if(cmd==='ghost'){save.settings.ghost=!save.settings.ghost;if(sim&&!save.settings.ghost){sim.ghost=null;sim.ghostFrame=null;}else if(sim){sim.ghost=save.ghosts[event.id]||null;}store();openSettings(true);}
     if(cmd==='view'){save.settings.camera=save.settings.camera==='chase'?'hood':'chase';camera=save.settings.camera;store();openSettings(true);}

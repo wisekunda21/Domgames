@@ -135,7 +135,7 @@ function addLightBar(handle) {
 }
 export class UndergroundWorld {
   constructor(canvas,{quality='medium',reducedMotion=false}={}) {
-    this.canvas=canvas; this.reducedMotion=!!reducedMotion;this.quality=String(quality).toLowerCase();
+    this.canvas=canvas; this.mobile=!!(globalThis.matchMedia?.('(pointer: coarse)')?.matches)||(globalThis.navigator?.maxTouchPoints||0)>1; this.reducedMotion=!!reducedMotion;this.quality=String(quality).toLowerCase();
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false});
     this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure=1.06;this.renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -177,7 +177,7 @@ export class UndergroundWorld {
     this.resizeW=0;this.resize();
   }
   adapt(dt) {
-    if(this.mode!=='race'||dt<=0)return;
+    if((this.mode!=='race'&&this.mode!=='garage')||dt<=0)return;
     // Three consecutive severe stalls or sustained missed deadlines lower shading load.
     // 12 seconds AND 140 consecutive quick frames are needed to restore a level.
     const budget=this.resizeW<960&&this.resizeH<700?1/30:1/60;
@@ -193,11 +193,11 @@ export class UndergroundWorld {
     const w=Math.max(1,this.canvas.clientWidth||this.canvas.width),h=Math.max(1,this.canvas.clientHeight||this.canvas.height);
     if(w===this.resizeW&&h===this.resizeH)return;
     this.resizeW=w;this.resizeH=h;this.camera.aspect=w/h;
-    const dpr=window.devicePixelRatio||1,maxPixels=this.quality==='low'?430000:this.quality==='medium'?940000:2100000;
-    const ratio=Math.min(dpr,this.quality==='high'?1.65:this.quality==='medium'?1.12:.79,Math.sqrt(maxPixels/(w*h)))*[1,.82,.64,.46,.32][this.stress];
+    const dpr=window.devicePixelRatio||1,maxPixels=this.quality==='low'?430000:this.quality==='medium'?940000:this.mobile?1150000:2100000;
+    const ratio=Math.min(dpr,this.quality==='high'?(this.mobile?1.25:1.65):this.quality==='medium'?1.12:.79,Math.sqrt(maxPixels/(w*h)))*[1,.82,.64,.46,.32][this.stress];
     this.renderer.setPixelRatio(ratio);this.renderer.setSize(w,h,false);
     if(this.quality!=='low'&&this.stress<3){this.composer.setPixelRatio(ratio);this.composer.setSize(w,h);}
-    this.bloom.setSize(Math.max(64,w*ratio*(this.quality==='high'?.68:.38)),Math.max(48,h*ratio*(this.quality==='high'?.68:.38)));
+    this.bloom.setSize(Math.max(64,w*ratio*(this.quality==='high'?(this.mobile?.45:.68):.38)),Math.max(48,h*ratio*(this.quality==='high'?(this.mobile?.45:.68):.38)));
     this.updateLens();
   }
   updateLens() {
