@@ -1,84 +1,7 @@
 {
   "version": 1,
-  "expectedTrackCount": 19,
+  "expectedTrackCount": 23,
   "tracks": [
-    {
-      "id": "original-01",
-      "title": "AUDIO-2025-09-25-19-42-07",
-      "src": "originals/AUDIO-2025-09-25-19-42-07.mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 170.396735,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "7893ce339fb7b558f4ed418b380f7b1bf9cd5df6a92eaf6dea73992e621e7e75"
-    },
-    {
-      "id": "original-02",
-      "title": "AUDIO-2026-01-25-09-55-20",
-      "src": "originals/AUDIO-2026-01-25-09-55-20.mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 189.910204,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "a27dde28a0d010dd88a527f0c69a484d58d70ca22bc0fadd2c9ec1a1d5b888f8"
-    },
-    {
-      "id": "original-03",
-      "title": "AUDIO-2026-08-31-08-29-22",
-      "src": "originals/AUDIO-2026-08-31-08-29-22.mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 185.364898,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "2088160898ed7b1e63677302b037b7139d957b060500ac523e9805f078e5ccd6"
-    },
-    {
-      "id": "original-04",
-      "title": "AUDIO-2026-11-20-23-01-59",
-      "src": "originals/AUDIO-2026-11-20-23-01-59.mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 174.393469,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "826abc961757975ac76133f26daa10e58d7702190cb43992603c512dd0160125"
-    },
-    {
-      "id": "original-05",
-      "title": "AUDIO-2026-11-20-23-01-61",
-      "src": "originals/AUDIO-2026-11-20-23-01-61.mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 173.244082,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "7065b607f4ea7acb528bb5986fc3ea20b5812971455aecbfb07c219a3a20d3c0"
-    },
-    {
-      "id": "original-06",
-      "title": "The one who will love u",
-      "src": "originals/The one who will love u .mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 163.918367,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "f109c3cd8c4cea631bbd4b940e8f183b38ba1f443c82d82a244c38aeabb35f85"
-    },
-    {
-      "id": "original-07",
-      "title": "What love can do",
-      "src": "originals/What love can do .mp3",
-      "kind": "original",
-      "genre": "User original",
-      "durationSeconds": 170.004898,
-      "enabled": true,
-      "status": "ready",
-      "sha256": "678bf86826755149df5f94989f9ff0c2756efc37ca5433777719c0022ac425f3"
-    },
     {
       "id": "ai-01",
       "title": "Streetlight Motion",
@@ -258,6 +181,127 @@
       "vocalVerificationBasis": "Independent offline ASR, without supplied lyric prompts, recovered matching passages of the original lyrics. This verifies evidence of lyrical vocals; it does not certify every word, singer count, genre fidelity or musical ending.",
       "generationService": "ACE Music",
       "generationModel": "ACE-Step v1.5 XL"
+    },
+    {
+      "id": "suno-01",
+      "title": "Saht Eksay",
+      "src": "suno/saht-eksay.mp3",
+      "kind": "suno",
+      "durationSeconds": 116.448,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "18e5960fbbb8731a2fc3f6cc1f899a365dc9e5db92075b5527538bd0bf20941e",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-02",
+      "title": "오늘 좋아",
+      "src": "suno/oneul-joa.mp3",
+      "kind": "suno",
+      "durationSeconds": 110.832,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "0215376dc49340334144a3015c3af468bcd4df7177968b7463f701e30f232207",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-03",
+      "title": "내 길을 가 (1)",
+      "src": "suno/nae-gil-eul-ga-1.mp3",
+      "kind": "suno",
+      "durationSeconds": 89.64,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "a026a3baa6da098f3ad17962b39a47faf40b484b6ecfb31d86634be7cfa3b2ab",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-04",
+      "title": "Hard Ohn",
+      "src": "suno/hard-ohn.mp3",
+      "kind": "suno",
+      "durationSeconds": 43.632,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "bfde80f754c2f4639421731a35c2d10ccb7850df57efbe634412694f8f7da7c7",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-05",
+      "title": "내 길을 가 (2)",
+      "src": "suno/nae-gil-eul-ga-2.mp3",
+      "kind": "suno",
+      "durationSeconds": 103.248,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "42b2a97942b0d4f6d4a64698b50be9104b5b7d81de524996593035b2d2a19c6f",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-06",
+      "title": "Top Floor",
+      "src": "suno/top-floor.mp3",
+      "kind": "suno",
+      "durationSeconds": 107.64,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "dd01bf54d891c6f64cdcd04374861e80c57485c7d99548cba90b5edbc59c0718",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-07",
+      "title": "너의 리듬에 맞춰",
+      "src": "suno/neoui-rideume-matchwo.mp3",
+      "kind": "suno",
+      "durationSeconds": 144.792,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "2b89b5718bd88c00fbef4bfac856393f877b824557f81a7f7e86e5380e6d5d6e",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-08",
+      "title": "내 길을 가 (3)",
+      "src": "suno/nae-gil-eul-ga-3.mp3",
+      "kind": "suno",
+      "durationSeconds": 94.848,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "20257abe34e194593898794541339b2f4cb04629b9693d8cd686ea633e848c47",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-09",
+      "title": "Home in Me",
+      "src": "suno/home-in-me.mp3",
+      "kind": "suno",
+      "durationSeconds": 211.992,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "1652a26f2e85b33bd2cd5d237997a646f33475639dd810c53340496e0f7805d6",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-10",
+      "title": "My Favourite Person",
+      "src": "suno/my-favourite-person.mp3",
+      "kind": "suno",
+      "durationSeconds": 231.888,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "4aa829b63403f8c51dcdb923fcb81ff7bfedbc15c5e4c632d7444f53e4923f9f",
+      "generationService": "Suno"
+    },
+    {
+      "id": "suno-11",
+      "title": "Still Here, Still Rising",
+      "src": "suno/still-here-still-rising.mp3",
+      "kind": "suno",
+      "durationSeconds": 204.048,
+      "enabled": true,
+      "status": "ready",
+      "sha256": "a89094ef98fdc48401bc35220717e96b09a06cdc5a8b33d659204372b438d9cc",
+      "generationService": "Suno"
     }
   ]
 }
