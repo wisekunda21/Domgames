@@ -590,7 +590,9 @@ function fetchModel(id) {
 }
 /** speed in metres/second, steer/brake normalized, roll/pitch in radians. */
 export function createCar(modelId='coupe',color='#713336',{detail='high',ghost=false,lamps=false,allowModel=false}={}) {
-  const id=Object.hasOwn(SPECS,modelId)?modelId:'coupe';
+  // Extra cars are named like 'hatch-turbo' and use the body of the car before the dash.
+  const body=String(modelId).split('-')[0];
+  const id=Object.hasOwn(SPECS,body)?body:'coupe';
   const group=new THREE.Group(),suspension=new THREE.Group();
   group.name='Vehicle_'+id;group.add(suspension);
   let car=buildProcedural(id,color,detail==='high'&&!ghost,ghost),alive=true,angle=0,paint=color;

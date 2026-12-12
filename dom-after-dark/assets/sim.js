@@ -10,8 +10,19 @@ export const CARS = [
   {id:'coupe', name:'Rook GT', tag:'All-rounder', description:'Balanced rear-drive coupé', unlock:0, topSpeed:209, acceleration:7.35, grip:84, mass:1450},
   {id:'hatch', name:'Kestrel RS', tag:'Corner king', description:'Agile short-wheelbase hatch', unlock:0, topSpeed:203, acceleration:7.8, grip:95, mass:1220},
   {id:'muscle', name:'Bastion V8', tag:'Brute force', description:'High-torque grand tourer', unlock:0, topSpeed:225, acceleration:8.1, grip:73, mass:1710},
-  {id:'supercar', name:'Vesper R', tag:'Top speed', description:'Low-slung mid-engine exotic', unlock:0, topSpeed:243, acceleration:8.6, grip:91, mass:1340}
+  {id:'supercar', name:'Vesper R', tag:'Top speed', description:'Low-slung mid-engine exotic', unlock:0, topSpeed:243, acceleration:8.6, grip:91, mass:1340},
+  // Extra cars to choose from. Each one uses the 3D body of the car named in its id.
+  {id:'coupe-gts', name:'Rook GTS', tag:'Track day', description:'Tuned Rook with a faster top end', unlock:0, topSpeed:218, acceleration:7.7, grip:88, mass:1400},
+  {id:'coupe-sleeper', name:'Rook Sleeper', tag:'Quick launch', description:'Plain looks, strong off the line', unlock:0, topSpeed:204, acceleration:8.4, grip:86, mass:1430},
+  {id:'hatch-turbo', name:'Kestrel Turbo', tag:'Pocket rocket', description:'Turbo hatch, quick and nimble', unlock:0, topSpeed:214, acceleration:8.4, grip:92, mass:1260},
+  {id:'hatch-rally', name:'Kestrel Rally', tag:'Grip king', description:'Rally setup, sticks to the road', unlock:0, topSpeed:196, acceleration:8.0, grip:99, mass:1180},
+  {id:'muscle-blackout', name:'Bastion Blackout', tag:'Drag king', description:'Big power, fast in a straight line', unlock:0, topSpeed:233, acceleration:8.4, grip:76, mass:1690},
+  {id:'muscle-tourer', name:'Bastion Tourer', tag:'Easy to drive', description:'Calmer V8 with better grip', unlock:0, topSpeed:214, acceleration:7.5, grip:82, mass:1800},
+  {id:'supercar-gt3', name:'Vesper GT3', tag:'Fastest', description:'Highest top speed in the garage', unlock:0, topSpeed:252, acceleration:8.9, grip:92, mass:1360},
+  {id:'supercar-lite', name:'Vesper Lite', tag:'Lightweight', description:'Stripped out, very quick to accelerate', unlock:0, topSpeed:238, acceleration:9.2, grip:95, mass:1250}
 ];
+// Traffic and rivals only use the first four cars, so the road looks the same as before.
+const TRAFFIC_CARS = CARS.slice(0,4);
 export const EVENTS = [
   {id:'dockline', name:'Dockline Sprint', district:'East Docklands', distance:1550, difficulty:1, police:1, unlock:0, reward:360, seed:42919, description:'Race three rivals from the docks to the first interchange.'},
   {id:'foundry', name:'Foundry Run', district:'Foundry District', distance:2000, difficulty:2, police:2, unlock:1, reward:520, seed:97312, description:'A faster field and heavier traffic on the industrial spine.'},
@@ -55,10 +66,10 @@ function makeActor(sim, id, lane, distance, rivalIndex=null) {
   const rand = sim.random;
   const rival = rivalIndex !== null;
   const cruise = rival ? 37 + sim.event.difficulty*3.3 + (2-rivalIndex)*1.3 + rand()*1.4 : 13 + rand()*10;
-  return {id, carId:CARS[Math.floor(rand()*CARS.length)].id, paint:paint[Math.floor(rand()*paint.length)],
+  return {id, carId:TRAFFIC_CARS[Math.floor(rand()*TRAFFIC_CARS.length)].id, paint:paint[Math.floor(rand()*paint.length)],
     lane, x:LANES[lane], distance, speed:rival?0:cruise, yaw:0, cruise, rival,
     name:rival?RIVAL_NAMES[rivalIndex]:null, busted:false, bust:0, nearCop:false, pressure:false, finishTime:null,
-    decision:rival ? .7+rand() : 3+rand()*6, swap:0, hitUntil:0, passed:false, accel:rival?5.55+sim.event.difficulty*.38+rand()*.5:2.4};
+    decision:rival ? .7+rand() : 3+rand()*6, swap:0, hitUntil:0, passed:false, damage:0, accel:rival?5.55+sim.event.difficulty*.38+rand()*.5:2.4};
 }
 const GHOST_INTERVAL = 0.2;
 export function createRace({carId='coupe',event=EVENTS[0],upgrades={},ghost=null} = {}) {
@@ -69,7 +80,7 @@ export function createRace({carId='coupe',event=EVENTS[0],upgrades={},ghost=null
     boost:false, boosting:false, drift:0, steer:0, yaw:0, roll:0, pitch:0, impact:0, nearMiss:0, nearMisses:0,
     collisions:0, collisionSerial:0, shiftSerial:0, nearMissSerial:0, impactSide:0,
     countdown:3.2, goFlash:0, rev:0, revHold:0, spin:0, launch:'', notice:{text:'',t:0,kind:''}, noticeSerial:0,
-    police:[], policeId:0, patrolsSpawned:0, heat:0, heatCool:0, bust:0, busted:false, copNear:0, copBehind:null, alertSerial:0, rivalBusts:0, bustSerial:0, sirenSerial:0,
+    police:[], policeId:0, patrolsSpawned:0, carHits:0, policeCalled:false, heat:0, heatCool:0, bust:0, busted:false, copNear:0, copBehind:null, alertSerial:0, rivalBusts:0, bustSerial:0, sirenSerial:0,
     ending:false, endTime:0, finalPosition:0,
     rivals:[], traffic:[], trafficId:0, laneSpeed:0, rearSlip:0, wallDelay:0, shiftTime:0, nitroLock:false,
     topSpeed:(car.topSpeed/3.6)*(1+.034*level('engine')), acceleration:car.acceleration*(1+.05*level('engine')+.027*level('weight')),
@@ -166,6 +177,7 @@ function driveActor(s,a,all,dt,playerPreviousDistance) {
     // Bounded catch-up: no teleportation and no material speed advantage when ahead.
     targetSpeed*=1+clamp((s.distance-a.distance)/300,-.09,.072);
     if (a.pressure) targetSpeed*=1.07; // running from the police
+    targetSpeed*=1-.3*a.damage; // a rival you have hit is slower for the rest of the race
   }
   const room=laneRoom(s,a,a.lane,all);
   a.decision-=dt;
@@ -184,7 +196,7 @@ function driveActor(s,a,all,dt,playerPreviousDistance) {
   if (room.ahead<16 && Math.abs(a.x-LANES[a.lane])<1.1) {
     targetSpeed*=clamp((room.ahead-3)/13,.13,1);
   }
-  const delta = clamp(targetSpeed-a.speed,-(a.busted?12:8.1)*dt,a.accel*dt);
+  const delta = clamp(targetSpeed-a.speed,-(a.busted?12:8.1)*dt,a.accel*(1-.3*a.damage)*dt);
   const oldX=a.x;
   a.speed=Math.max(0,a.speed+delta);
   a.x=damp(a.x,LANES[a.lane],a.rival?1.65:1.0,dt);
@@ -198,7 +210,17 @@ function driveActor(s,a,all,dt,playerPreviousDistance) {
     s.speed=Math.max(0,relative>0?Math.min(s.speed*.79,a.speed+1):s.speed*.88);
     s.laneSpeed-=Math.sign(dx||1)*3;
     a.hitUntil=s.elapsed+1.55; a.passed=true;
-    alertPolice(s,a.rival?'You hit a rival! Police alerted':'You hit a car! Police alerted');
+    if (a.rival) {
+      // Hitting a fellow racer damages his car and slows him down.
+      a.damage=Math.min(1,a.damage+.25); a.speed*=.8;
+      say(s,a.name+' is damaged and slowing down',2400,'good');
+    }
+    // Police are only alerted on every second car you hit.
+    s.carHits++;
+    if (s.carHits>=2) {
+      s.carHits=0; s.policeCalled=true;
+      alertPolice(s,a.rival?'You hit a rival again! Police alerted':'You hit another car! Police alerted');
+    } else if (!a.rival) say(s,'You hit a car. One more and the police are alerted',2800,'police');
   } else if (!s.ending && !a.passed && a.distance-s.distance<=0 && previousDistance-playerPreviousDistance>0) {
     a.passed=true;
     if (Math.abs(dx)>=1.7 && Math.abs(dx)<3.25 && s.speed-a.speed>5) {
@@ -280,7 +302,8 @@ function driveCop(s,c,racers,dt) {
 }
 function stepPolice(s,dt) {
   const level=s.event.police||1;
-  while (s.patrolsSpawned<level && s.elapsed>=12+s.patrolsSpawned*17) {
+  if (s.policeCalled && s.patrolStart===undefined) s.patrolStart=s.elapsed+4; // first patrol arrives 4 seconds after the alert
+  while (s.policeCalled && s.patrolsSpawned<level && s.elapsed>=s.patrolStart+s.patrolsSpawned*17) {
     spawnCop(s,null,95); s.patrolsSpawned++;
     say(s,s.patrolsSpawned===1 ? 'Police are on the road!' : 'Another patrol has joined',2600,'police');
   }
@@ -321,13 +344,23 @@ function stepPolice(s,dt) {
       say(s,r.name+' was busted!',2600,'good');
     }
   }
+  // Escape: a hunter that stays far behind you for a few seconds gives up and the heat drops.
+  for (const c of s.police) {
+    if (c.hunt!=='player') {c.lost=0; continue;}
+    c.lost = s.distance-c.distance>130 ? (c.lost||0)+dt : 0;
+  }
+  const gaveUp=s.police.find(c=>c.hunt==='player' && c.lost>5);
+  if (gaveUp && !s.busted) {
+    gaveUp.hunt=null; gaveUp.lost=0; s.heat=Math.max(0,s.heat-1); s.heatCool=0;
+    say(s,s.heat>0?'You lost one patrol':'You lost the police!',2800,'good');
+  }
   s.bust=clamp(s.bust+(near ? (.25+.10*Math.min(2,near))*dt : -.7*dt),0,1);
   s.copNear=s.police.length ? clamp(1-minGap/170,0,1) : 0;
   s.copBehind=behind!==null && behind<140 ? behind : null;
   if (s.heat>0) {
     const closeHunter=s.police.some(c=>c.hunt==='player' && Math.abs(c.distance-s.distance)<90);
     s.heatCool=closeHunter ? 0 : s.heatCool+dt;
-    if (s.heatCool>14) {s.heat--; s.heatCool=0; say(s,'Heat is dropping',2200,'good');}
+    if (s.heatCool>9) {s.heat--; s.heatCool=0; say(s,'Heat is dropping',2200,'good');}
   }
   if (s.bust>=1 && !s.busted) {
     s.busted=true; s.bustSerial++; s.status='lost'; s.reason='Busted by the police';
