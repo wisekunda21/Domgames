@@ -1,3 +1,9 @@
+# Current model release • 13 December 2026
+
+See [current model credits and licences](../../copperline/CREDITS.md) for the replacement GLBs and their sources. The model descriptions, licences, counts and authorship below apply to the previous assets only. Other credits are unchanged.
+
+---
+
 # Lusaka Hustle character credits
 
 Wisdom and the residents are original combinations of MakeHuman Community character assets, fitted to adult male and female morphs and exported as textured, skinned glTF 2.0 meshes. The game serves these files locally. Each model has a 52-joint skeleton including articulated fingers. The ten gameplay clips were authored for this release.

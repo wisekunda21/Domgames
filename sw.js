@@ -1,6 +1,6 @@
 // The scope is part of the cache name because multiple Pages projects may share one origin.
 const ROOT = self.registration.scope;
-const CACHE = 'dom-games-underground-v25-' + new URL(ROOT).pathname;
+const CACHE = 'dom-games-underground-v26-' + new URL(ROOT).pathname;
 // All After Dark files sit in two flat folders: dom-after-dark/ and dom-after-dark/assets/.
 const AD = 'dom-after-dark/';
 const AS = AD + 'assets/';
@@ -20,6 +20,8 @@ const FS=['zara','wisdom','k_mapalo','k_rejoice','tendai','bako','obinna','sefu'
 const FP=['idle','punch','kick','block','hit_reaction','knocked_out','walk_a','walk_b','jump','crouch'];
 const FN=['wisdom','kmapalo','krejoice','tendai','bako','obinna','sefu','kamau','chisomo','amari','adaeze','nia','zanele','sade','naledi','eshe','luyando','ife','zola','nkiru','zara'];
 optional.push(...FS.flatMap(s=>FP.map(p=>'assets/fight/'+s+'/'+p+'.webp')),...FN.map(n=>'faces/'+n+'.png'),...Array.from({length:20},(_,i)=>'faces/generated/career_'+String(i+1).padStart(2,'0')+'.png'));
+// Lusaka Hustle update and Relicbound. 3D models are cached the first time they load.
+optional.push('assets/copperline/actors.js','assets/lusaka/audio.js','assets/lusaka/characters.js','assets/lusaka/fx.js','assets/lusaka/input.js','assets/lusaka/main.js','assets/lusaka/population.js','assets/lusaka/save.js','assets/lusaka/traffic.js','assets/lusaka/vehicles.js','assets/lusaka/world-data.js','assets/lusaka/world.js','relicbound/characters.js','relicbound/sfx.js','relicbound/index.html','relicbound/cover.svg');
 const url = path=>new URL(path,ROOT).href;
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

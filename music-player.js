@@ -108,7 +108,7 @@
       this.audio = options.audio || new Audio();
       this.audio.loop = false;
       this.audio.preload = 'metadata';
-      this.audio.volume = 0.38;
+      this.audio.volume = 0.38; this.level = 0.38; this.gain = null;
       // iPhone and iPad ignore element volume (it stays 1). There, Web Audio sets the level instead.
       this.Context = this.audio.volume === 1 ? options.AudioContext || null : null;
       this.context = null;
@@ -169,13 +169,15 @@
       if (this.routed || !this.context || this.context.state !== 'running') return;
       try {
         var gain = this.context.createGain();
-        gain.gain.value = 0.38;
+        gain.gain.value = this.level; this.gain = gain;
         gain.connect(this.context.destination);
         this.context.createMediaElementSource(this.audio).connect(gain);
         this.routed = true;
       } catch (_) { this.Context = null; }
     }
     _silent() { return this.routed && this.context.state !== 'running'; }
+    // Additive: games may lower or raise the level; iPhone has no element volume, so the gain node is used.
+    setVolume(v) { this.level = Math.max(0, Math.min(1, +v || 0)); if (this.gain) this.gain.gain.value = this.level; else if (!this.Context) this.audio.volume = this.level; }
     status() {
       return { active: this.active, enabled: this.enabled, status: this.phase,
         track: this.candidate, availableCount: this.tracks.length - this.failed.size, gameId: this.gameId };
@@ -369,7 +371,8 @@
         write(storage, storageKey + ':enabled', String(!!enabled));
         render(Object.assign({}, state, { enabled: !!enabled }));
       },
-      status: function () { return Object.assign({}, state); }
+      status: function () { return Object.assign({}, state); },
+      setVolume: function (v) { if (player) player.setVolume(v); }
     };
     var ready = fetch(manifestURL.href, { cache: 'no-cache' }).then(function (response) {
       if (!response.ok) throw new Error('Soundtrack manifest is unavailable');

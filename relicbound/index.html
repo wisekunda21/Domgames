@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#080b0b">
+<title>DOM RELICBOUND: THE LOST KINGDOM</title>
+<style>
+:root{--gold:#d8ad62;--gold2:#f0d49a;--ink:#f4f0e7;--muted:#a9a79d;--panel:rgba(9,13,13,.86);--line:rgba(226,194,130,.27);--red:#d85b50}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b0b;color:var(--ink);font-family:Georgia,'Times New Roman',serif;touch-action:none}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 23%,transparent 65%,rgba(0,0,0,.56))}.top{position:fixed;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.28em;color:var(--gold2)}.chapter{font:italic 17px Georgia;color:#fff;margin-top:5px}.stats{display:flex;gap:18px;align-items:center;font:11px Arial;letter-spacing:.12em;color:#eee}.stat{min-width:88px}.stat b{display:block;font:700 11px Arial;letter-spacing:.16em;color:var(--gold2);margin-bottom:6px}.bar{height:6px;background:#ffffff30;border-radius:9px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a63d34,#ed9c64);transition:width .2s}.relic{color:var(--gold2);font-weight:bold;font-size:15px}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,rgba(29,39,34,.52),rgba(3,6,6,.91) 70%);padding:20px;z-index:5}.panel{width:min(660px,94vw);max-height:90vh;overflow:auto;background:linear-gradient(145deg,rgba(18,25,22,.95),rgba(6,10,10,.96));border:1px solid var(--line);box-shadow:0 24px 90px #000b;padding:clamp(22px,5vw,48px);position:relative}.eyebrow{font:700 10px Arial;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}.logo{font:900 clamp(38px,8vw,76px)/.84 Arial,sans-serif;letter-spacing:-.065em;margin:17px 0 8px;text-shadow:0 8px 30px #000}.logo span{color:var(--gold)}.subtitle{font:italic clamp(16px,3vw,22px) Georgia;color:#d4c8ad}.intro{max-width:480px;color:#b9b8ae;font:14px/1.7 Arial;margin:24px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:14px 19px;font:700 10px Arial;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}.btn.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}.btn:active{transform:translateY(1px)}.note{font:11px/1.6 Arial;color:#85877e;margin-top:22px}.hidden{display:none!important}.bottomhint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font:10px Arial;letter-spacing:.16em;color:#ddd9;white-space:nowrap;pointer-events:none}.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-10px);padding:12px 18px;border:1px solid var(--line);background:#080d0de8;color:var(--gold2);font:11px Arial;letter-spacing:.2em;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.bossbar{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,60vw);font:10px Arial;letter-spacing:.2em;text-align:center;color:#f0d49a;pointer-events:none}.bossbar .bar{height:7px}.bossbar i{background:linear-gradient(90deg,#8c2422,#e06b49)}.controls{position:fixed;inset:auto 0 calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,46px);gap:4px;pointer-events:auto}.actset{display:flex;gap:9px;align-items:end;pointer-events:auto}.control{width:48px;height:46px;border:1px solid #e5cf9a66;border-radius:9px;background:#09100fc9;color:#f5e7c7;font:700 13px Arial;touch-action:none;user-select:none}.control:active,.control.down{background:#a77d3e;color:#080b09}.act{width:54px;height:54px;border-radius:50%;font-size:10px;letter-spacing:.05em}.act.big{width:64px;height:64px;background:#a77d3ecc;color:#0b0c08}.rotate{display:none;position:fixed;inset:0;z-index:10;background:#080b0b;color:#eee;place-items:center;text-align:center;font:14px Arial;padding:30px}@media(orientation:portrait) and (max-width:900px){.rotate{display:grid}.top,.controls,.bossbar{display:none}}@media(max-width:650px){.top{padding-left:12px;padding-right:12px}.stats{gap:8px}.stat{min-width:65px}.chapter{font-size:14px}.control{width:43px;height:42px}.pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,42px)}.act{width:48px;height:48px}.act.big{width:57px;height:57px}}
+input[type=range]{width:100%;accent-color:#d8ad62}.row{margin:16px 0;font:11px Arial;letter-spacing:.14em;color:#cfc7b0;text-transform:uppercase}.pbtn{pointer-events:auto;width:38px;height:34px;font-size:11px}
+#cine{position:fixed;inset:0;pointer-events:none;z-index:4}#cine i{position:absolute;left:0;right:0;height:13vh;background:#000}#cine i:first-child{top:0}#cine i:last-child{bottom:0}#ctitle{position:absolute;left:8vw;bottom:19vh;font:italic 700 clamp(26px,5vw,52px) Georgia;color:#fff;text-shadow:0 4px 24px #000}#ctitle small{display:block;font:700 11px Arial;letter-spacing:.3em;color:var(--gold2);margin-bottom:8px;font-style:normal}.btn.sel{background:var(--gold);color:#17130b}
+#cine{z-index:2}.top,.controls,.bossbar{z-index:3}@media(max-height:480px){.panel{padding:14px 22px;max-height:96vh}.logo{font-size:40px;margin:8px 0 4px}.intro{display:none}.eyebrow{font-size:9px}.subtitle{font-size:15px}.actions{margin-top:10px;gap:6px}.btn{padding:9px 12px}.row{margin:8px 0}.note{margin-top:8px}#helptext{display:none}}
+
+/* Keep controls out of the boss HUD; hardware keyboards retain a concise hint. */
+.objective{position:fixed;top:calc(78px + env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));max-width:min(420px,56vw);z-index:3;font:12px/1.45 Arial,sans-serif;color:#eee4cb;text-shadow:0 2px 4px #000;pointer-events:none;background:linear-gradient(90deg,#08100de6,#08100d00);padding:10px 30px 10px 12px;border-left:2px solid #d8ad62}
+.objective b{display:block;font-size:9px;letter-spacing:.2em;color:#d8ad62;margin-bottom:3px}
+body.menu-open .objective,body.menu-open .top,body.menu-open .bottomhint{display:none}
+select{display:block;width:100%;margin-top:7px;padding:9px 10px;background:#18211c;color:#f4e8d0;border:1px solid #d8ad6266;font:12px Arial}
+.bossbar{bottom:calc(55px + env(safe-area-inset-bottom));max-width:38vw}
+.bottomhint{font-size:9px;letter-spacing:.075em}
+.top{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.controls{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+body.touch .bottomhint{display:none!important}
+body:not(.touch) .controls{display:none!important}
+body.touch .bossbar{top:calc(66px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(18px,env(safe-area-inset-right));transform:none;width:260px;max-width:42vw}
+body.touch .objective{top:calc(65px + env(safe-area-inset-top));max-width:45vw;font-size:11px;padding:6px 18px 6px 9px}
+body.touch .toast{top:40%;max-width:50vw;font-size:10px;text-align:center;z-index:4}
+@media(pointer:coarse){.bottomhint{display:none!important}}
+@media(max-height:480px){.top{padding-top:calc(9px + env(safe-area-inset-top))}.brand{font-size:9px}.chapter{font-size:15px}.stats{gap:10px}.objective{top:61px;font-size:11px}.panel{max-height:94vh}.actset{gap:6px}.act{width:48px;height:48px;font-size:9px}.act.big{width:55px;height:55px}.pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,42px)}.pad .control{width:43px;height:42px}.row input[type=range]{height:13px}.row{letter-spacing:.08em}.bossbar{font-size:9px}}
+@media(orientation:portrait) and (max-width:900px){.objective{display:none}}
+</style>
+</head>
+<body class="menu-open">
+<div id="game"></div><div class="shade"></div>
+<div class="top"><div><div class="brand">DOM GAMES · ORIGINAL ADVENTURE</div><div class="chapter" id="chapter">Chapter I · The Sunken Gate</div></div><div class="stats"><div class="stat"><b>VITALITY</b><div class="bar"><i id="healthbar"></i></div></div><div class="stat"><b>AMMO <span class="relic" id="ammo">12 / 36</span></b></div><div class="stat"><b>RELICS <span class="relic" id="reliccount">0</span></b><div class="bar"><i id="staminabar" style="background:linear-gradient(90deg,#8c9c6b,#d8c27b)"></i></div></div></div><button class="control pbtn" id="pbtn" aria-label="Pause">❚❚</button></div></div>
+<div class="bossbar hidden" id="bossui"><span id="bossName">GUARDIAN OF THE LOST KINGDOM</span><div class="bar"><i id="bossbar"></i></div></div>
+<div class="bottomhint" id="hint">WASD / ARROWS MOVE · SPACE ATTACK · SHIFT DODGE · C JUMP · F FIRE · R RELOAD · E USE / CLIMB / RUNES</div>
+<div class="objective" id="objective"><b>EXPEDITION OBJECTIVE</b><span id="objectiveText">Choose an explorer and begin your expedition.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="controls hidden" id="touch"><div class="pad"><span></span><button class="control" data-key="ArrowUp">▲</button><span></span><button class="control" data-key="ArrowLeft">◀</button><button class="control" data-key="ArrowDown">▼</button><button class="control" data-key="ArrowRight">▶</button></div><div class="actset"><button class="control act" data-key="KeyC">JUMP</button><button class="control act" data-key="KeyR">RELOAD</button><button class="control act" data-key="KeyF">FIRE</button><button class="control act" data-key="Shift">DODGE / RUN</button><button class="control act big" data-key="Space">STRIKE</button><button class="control act" data-key="KeyE">USE</button></div></div>
+<div class="hidden" id="cine"><i></i><div id="ctitle"></div><i></i></div>
+<div class="overlay" id="menu"><div class="panel"><div class="eyebrow">A DOM GAMES ORIGINAL · CHAPTER-BASED ACTION ADVENTURE</div><div class="logo">DOM <span>RELIC</span><br>BOUND</div><div class="subtitle">The Lost Kingdom</div><p class="intro">A forgotten kingdom lies beneath the jungle. Cross its broken temples, survive its guardians and uncover the relic that should never have been found. Every gate leads deeper. Every guardian remembers.</p><div class="row">Explorer <button class="btn" data-hero="m">Male</button> <button class="btn" data-hero="f">Female</button></div><div class="row">Difficulty <button class="btn" data-diff="0">Easy</button> <button class="btn" data-diff="1">Normal</button> <button class="btn" data-diff="2">Hard</button></div><div class="actions"><button class="btn primary" id="start">Begin expedition</button><button class="btn" id="how">How to play</button><button class="btn" id="cont" style="display:none">Continue</button><button class="btn" id="opts">Settings</button><button class="btn" data-dom-music-toggle>Music</button><button class="btn" id="back">Return to DOM Games</button></div><p class="note" id="helptext">Move with WASD or arrow keys. Attack with Space. Dodge with Shift. Use E at relics and gates. Defeat the guardian to unlock the next chapter. Best played in landscape.</p></div></div>
+<div class="overlay hidden" id="result"><div class="panel"><div class="eyebrow" id="resulttag">EXPEDITION UPDATE</div><div class="logo" id="resulttitle">RELIC <span>CLAIMED</span></div><div class="subtitle" id="resultsub">The first seal is broken.</div><p class="intro" id="resulttext"></p><div class="actions"><button class="btn primary" id="next">Continue</button><button class="btn" id="retry">Retry chapter</button><button class="btn" id="exit">Exit to DOM Games</button></div></div></div>
+<div class="overlay hidden" id="pause"><div class="panel"><div class="eyebrow">SETTINGS</div><div class="logo" style="font-size:40px">PAUSED</div><div class="row"><label for="quality">Visual quality</label><select id="quality"><option value="low">Low · 30 fps target</option><option value="medium">Medium</option><option value="high">High</option></select></div><div class="row">Music volume<input type="range" id="vmu" min="0" max="100"></div><div class="row">Master volume<input type="range" id="vm" min="0" max="100"></div><div class="row">Sound effects volume<input type="range" id="vs" min="0" max="100"></div><div class="row"><label><input type="checkbox" id="von"> Sound effects on</label></div><p class="note">Music on/off uses the DOM Games soundtrack button. Fire: F · Reload: R · Pause: Esc</p><div class="actions"><button class="btn primary" id="resume">Resume</button><button class="btn" data-dom-music-toggle>Music</button><button class="btn" id="pretry">Retry chapter</button><button class="btn" id="pexit">Exit to DOM Games</button></div></div></div>
+<div class="rotate">↻<br><br>Rotate your device to landscape<br><small style="color:#888;margin-top:10px">DOM RELICBOUND is designed for widescreen adventure.</small></div>
+<script src="../music-player.js" data-game="relicbound"></script>
+<script src="sfx.js"></script>
+<script type="module">
+import * as THREE from '../dom-after-dark/assets/three.module.js';
+import { loadActor } from './characters.js';
+import { mergeGeometries } from '../dom-after-dark/assets/BufferGeometryUtils.js';
+
+// All resources are local. The legacy DOMMusic player remains the only soundtrack player.
+window.RBSfx = window.RBSfx || {play(){},amb(){},unlock(){},tick(){},hold(){},apply(){}};
+(function () {
+  'use strict';
+  const $ = function (id) { return document.getElementById(id); };
+  const mount = $('game');
+  const touch = navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches;
+  document.body.classList.toggle('touch', touch);
+  const stages = [
+    {name:'The Sunken Gate',zone:'JUNGLE TEMPLE',fog:0x17251e,ground:0x354237,stone:0x716b55,accent:0xc49a55,sky:0x111b17,enemy:'Jungle Sentinel',boss:'The Stone Warden',enemyModel:'enemy-jungle',bossModel:'boss-stone'},
+    {name:'The Crystal Caverns',zone:'CRYSTAL CAVERNS',fog:0x17252b,ground:0x273b3c,stone:0x59696a,accent:0x72b2ae,sky:0x101b21,enemy:'Cavern Raider',boss:'The Deep Watcher',enemyModel:'enemy-cave',bossModel:'boss-deep'},
+    {name:'The Ember Sanctum',zone:'VOLCANIC SANCTUM',fog:0x301c17,ground:0x43302a,stone:0x6c5141,accent:0xe18b4c,sky:0x24120f,enemy:'Ash Guard',boss:'The Ember King',enemyModel:'enemy-ember',bossModel:'boss-ember'},
+    {name:'The Starfall Observatory',zone:'CELESTIAL VAULT',fog:0x141a33,ground:0x232a47,stone:0x555d85,accent:0x9fb4ff,sky:0x0b0f24,enemy:'Star Sentinel',boss:'The Star Warden',enemyModel:'enemy-star',bossModel:'boss-star'}
+  ];
+  const qualityProfiles = {
+    low:{pixel:1,shadow:false,map:256,density:.38,particles:28,stars:120,fps:30},
+    medium:{pixel:1.25,shadow:true,map:512,density:.67,particles:70,stars:260,fps:60},
+    high:{pixel:1.5,shadow:true,map:1024,density:1,particles:140,stars:500,fps:60}
+  };
+  let cfg = {m:.8,s:.8,u:.38,on:true,q:touch?'low':'high'};
+  try { Object.assign(cfg, JSON.parse(localStorage.getItem('dom-rb-cfg') || '{}')); } catch (error) {}
+  if (!qualityProfiles[cfg.q]) cfg.q = touch ? 'low' : 'high';
+  let saved = null, hero = 'm', diff = 1, unlocked = 0;
+  try { saved = JSON.parse(localStorage.getItem('dom-rb-save') || 'null'); } catch (error) {}
+  try {
+    const chosen = JSON.parse(localStorage.getItem('dom-rb-pick') || '{}');
+    if (chosen.hero === 'f') hero = 'f';
+    if (chosen.diff >= 0 && chosen.diff <= 2) diff = chosen.diff | 0;
+  } catch (error) {}
+  if (saved && typeof saved.stage === 'number') unlocked = THREE.MathUtils.clamp(saved.unlocked || saved.stage, 0, 3);
+
+  let scene, camera, renderer, clock, sun, player, boss, gate, barrier, motes, stars;
+  let stage = 0, health = 100, stamina = 100, relics = 0, mag = 12, reserve = 36;
+  let active = false, paused = false, lastWon = false, portalOpen = false;
+  let world = [], enemies = [], pickups = [], walls = [], traps = [], actors = [], bursts = [];
+  let puz = null, climb = null, keys = {}, vy = 0, introT = 0, stepT = 0, reloadT = 0;
+  let attackCooldown = 0, damageCooldown = 0, dodgeTime = 0, lastToast = 0, stageEpoch = 0;
+  let renderAccumulator = 0, autosaveT = 0, lastObjective = '', failedModels = [];
+  const levelLength = 66;
+  const playerBounds = 7.45;
+  const transientMaterials = [];
+  let noiseTexture;
+
+  function noise() {
+    if (noiseTexture) return noiseTexture;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 128;
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#bbb'; context.fillRect(0,0,128,128);
+    for (let i = 0; i < 900; i++) {
+      const value = 145 + Math.random() * 90 | 0;
+      context.fillStyle = 'rgba('+value+','+value+','+value+',.45)';
+      context.fillRect(Math.random()*128,Math.random()*128,2,2);
+    }
+    context.strokeStyle = '#5555';
+    for (let i = 0; i < 12; i++) {
+      context.beginPath(); context.moveTo(0,i*12); context.lineTo(128,i*12+Math.random()*9); context.stroke();
+    }
+    noiseTexture = new THREE.CanvasTexture(canvas);
+    noiseTexture.wrapS = noiseTexture.wrapT = THREE.RepeatWrapping;
+    noiseTexture.colorSpace = THREE.SRGBColorSpace;
+    return noiseTexture;
+  }
+  function material(color, roughness, metalness) {
+    const item = new THREE.MeshStandardMaterial({color:color,roughness:roughness === undefined ? .85 : roughness,metalness:metalness || 0,map:noise()});
+    transientMaterials.push(item);
+    return item;
+  }
+  function worldMesh(geometry, mat, x, y, z) {
+    const object = new THREE.Mesh(geometry,mat);
+    object.position.set(x,y,z); object.receiveShadow = true;
+    scene.add(object); world.push(object); return object;
+  }
+  function box(w,h,d,mat,x,y,z) { return worldMesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z); }
+  function cylinder(top,bottom,h,mat,x,y,z,segments) { return worldMesh(new THREE.CylinderGeometry(top,bottom,h,segments || 8),mat,x,y,z); }
+  function sphere(r,mat,x,y,z) { return worldMesh(new THREE.SphereGeometry(r,10,8),mat,x,y,z); }
+
+  function makeCharacter(modelName, scale, fallbackColor, isBoss) {
+    const wrapper = new THREE.Group();
+    wrapper.scale.setScalar(scale || 1);
+    wrapper.userData = {actor:null,clip:'Idle',oneShot:0,epoch:stageEpoch,model:modelName,loaded:false,dead:false};
+    actors.push(wrapper);
+    const epoch = stageEpoch;
+    loadActor('./assets/models/'+modelName+'.glb',{}).then(function(actor) {
+      if (epoch !== stageEpoch) { actor.dispose(); return; }
+      // Game yaw increases towards +X. The model faces +Z in glTF.
+      actor.root.rotation.y = Math.PI;
+      actor.root.traverse(function(node) { if(node.isMesh) { node.castShadow = !touch; node.receiveShadow = !touch; node.frustumCulled = false; } });
+      wrapper.add(actor.root); wrapper.userData.actor = actor; wrapper.userData.loaded = true;
+      actor.play(wrapper.userData.clip,wrapper.userData.oneShot > 0 || wrapper.userData.dead);
+      if(modelName.startsWith('explorer'))actor.setWeapon(['Shoot','Reload'].includes(wrapper.userData.clip)?'pistol':'machete');
+    }).catch(function(error) {
+      if (failedModels.indexOf(modelName) < 0) failedModels.push(modelName);
+      console.error('Relicbound model unavailable '+modelName, error.message);
+    });
+    return wrapper;
+  }
+  function animate(wrapper, clip, seconds) {
+    if (!wrapper) return;
+    const data = wrapper.userData;
+    if (data.dead && clip !== 'Death') return;
+    if (seconds) data.oneShot = seconds;
+    if (data.clip !== clip || seconds) {
+      data.clip = clip;
+      if (data.actor) {if(data.model.startsWith('explorer'))data.actor.setWeapon(clip==='Shoot'||clip==='Reload'?'pistol':'machete');if(seconds&&data.actor.restart)data.actor.restart(clip,true,seconds);else data.actor.play(clip,clip === 'Death');}
+    }
+  }
+  function tickAnimation(wrapper, dt, speed) {
+    const data = wrapper.userData;
+    data.oneShot = Math.max(0,data.oneShot-dt);
+    if (!data.dead && !data.oneShot) animate(wrapper, speed > 5 ? 'Sprint' : speed > 2.2 ? 'Run' : speed > .08 ? 'Walk' : 'Idle');
+    if(data.actor) {
+      data.actor.root.rotation.y = Math.PI - 2*wrapper.rotation.y;
+      const near = wrapper===player || !player || !touch || wrapper.position.distanceToSquared(player.position)<30*30;
+      data.actor.root.visible = near;
+      if(near)data.actor.update(dt,(speed || 0)/(wrapper.scale.x || 1));
+    }
+  }
+  function clearStage() {
+    stageEpoch++;
+    actors.forEach(function(wrapper) { if (wrapper.userData.actor) wrapper.userData.actor.dispose(); else wrapper.traverse(function(node){if(node.geometry)node.geometry.dispose();}); scene.remove(wrapper); });
+    bursts.forEach(function(burst){burst.mesh.material.dispose();});
+    const all = world.concat(pickups.map(function(p){return p.mesh;}),traps.map(function(t){return t.mesh;}),bursts.map(function(b){return b.mesh;}));
+    if (gate) all.push(gate); if (barrier) all.push(barrier.mesh);
+    const disposed = new Set();
+    all.forEach(function(object) {
+      scene.remove(object);
+      object.traverse(function(node) { if (node.geometry && !disposed.has(node.geometry)) { disposed.add(node.geometry); node.geometry.dispose(); } });
+    });
+    transientMaterials.forEach(function(mat) { if(mat.map && mat.map !== noiseTexture) mat.map.dispose(); mat.dispose(); });
+    transientMaterials.length = 0;
+    world = []; actors = []; enemies = []; pickups = []; walls = []; traps = []; bursts = [];
+    player = null; boss = null; gate = null; barrier = null; puz = null; motes = null; stars = null; climb = null;
+  }
+  function init() {
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0x101812); scene.fog = new THREE.Fog(0x17251e,20,85);
+    camera = new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,160);
+    renderer = new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'high-performance'});
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    mount.appendChild(renderer.domElement);
+    scene.add(new THREE.HemisphereLight(0xc5d6cb,0x403323,2.2));
+    sun = new THREE.DirectionalLight(0xffdca6,2.3); sun.castShadow = true;
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -17;
+    sun.shadow.camera.right = sun.shadow.camera.top = 17;
+    sun.shadow.camera.near = .5; sun.shadow.camera.far = 55; sun.shadow.bias = -.001;
+    scene.add(sun); scene.add(sun.target);
+    clock = new THREE.Clock(); applyQuality(); resize();
+    window.addEventListener('resize',resize);
+    renderer.domElement.addEventListener('webglcontextlost',function(event) { event.preventDefault(); pause(); toast('GRAPHICS PAUSED — RELOAD TO RESTORE'); });
+    requestAnimationFrame(loop);
+  }
+  function resize() {
+    if (!renderer) return;
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight);
+  }
+  function applyQuality() {
+    if (!renderer) return;
+    const profile = qualityProfiles[cfg.q];
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,profile.pixel));
+    renderer.shadowMap.enabled = profile.shadow;
+    if (sun.shadow.mapSize.x !== profile.map) {
+      sun.shadow.mapSize.set(profile.map,profile.map);
+      if (sun.shadow.map) {sun.shadow.map.dispose();sun.shadow.map = null;}
+    }
+    world.forEach(function(object) {
+      if (object.userData.sceneryCount) object.count = Math.max(2,Math.floor(object.userData.sceneryCount*profile.density));
+      if (object.userData.extraDetail !== undefined) object.visible = object.userData.extraDetail < profile.density;
+    });
+    if (motes) motes.geometry.setDrawRange(0,profile.particles);
+    if (stars) stars.geometry.setDrawRange(0,profile.stars);
+    resize();
+  }
+  function instances(geometry,mat,positions) {
+    const mesh = new THREE.InstancedMesh(geometry,mat,positions.length), dummy = new THREE.Object3D();
+    positions.forEach(function(p,index) { dummy.position.set(p[0],p[1],p[2]);dummy.scale.set(p[3]||1,p[4]||p[3]||1,p[5]||p[3]||1);dummy.rotation.y=p[6]||0;dummy.updateMatrix();mesh.setMatrixAt(index,dummy.matrix); });
+    mesh.userData.sceneryCount = positions.length; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    scene.add(mesh);world.push(mesh);return mesh;
+  }
+  function buildScenery(s) {
+    const trunks = [], leaves = [];
+    for (let z = 6; z > -64; z -= 4.5) [-1,1].forEach(function(side) {
+      const x = side*(10+Math.random()*4), height = .85+Math.random()*.65;
+      trunks.push([x,0,z,1,height,1,Math.random()*6]); leaves.push([x,3.4*height+2.2,z,1.4,.85,1.4]);
+    });
+    // Interleaved positions distribute reduced-density scenery across the complete chapter.
+    trunks.sort(function(a,b){return Math.sin(a[2]*13+a[0])-Math.sin(b[2]*13+b[0]);});
+    leaves.sort(function(a,b){return Math.sin(a[2]*13+a[0])-Math.sin(b[2]*13+b[0]);});
+    if (stage === 0) {
+      instances(new THREE.CylinderGeometry(.35,.55,7,7).translate(0,3.5,0),material(0x4a3a2a),trunks);
+      instances(new THREE.IcosahedronGeometry(2.7,1),material(0x305b36),leaves);
+    } else if (stage === 1) {
+      instances(new THREE.ConeGeometry(.9,4.5,6).rotateX(Math.PI).translate(0,8,0),material(s.stone),trunks);
+      const crystal = material(s.accent,.3,.2);crystal.emissive.setHex(s.accent);crystal.emissiveIntensity=.75;
+      instances(new THREE.OctahedronGeometry(.9).scale(.6,1.8,.6).translate(0,1.2,0),crystal,trunks.map(function(p){return[p[0]*.86,0,p[2],1,1,1];}));
+      box(31,.7,levelLength,material(0x202c30),0,10,-27);
+    } else if (stage === 2) {
+      instances(new THREE.CylinderGeometry(.35,1,9,5).translate(0,4.5,0),material(0x1a1412,.4,.4),trunks);
+      const lava = material(0xff6a1f);lava.emissive.setHex(0xff5a10);lava.emissiveIntensity=1.2;
+      [-1,1].forEach(function(side) {box(2,.1,levelLength,lava,side*9.5,-.32,-27);});
+    } else {
+      const positions = [];
+      for (let i=0;i<500;i++)positions.push((Math.random()-.5)*150,10+Math.random()*50,-Math.random()*125+10);
+      const geometry = new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      const starsMaterial=new THREE.PointsMaterial({color:0xcfdcff,size:.3,fog:false});transientMaterials.push(starsMaterial);
+      stars = new THREE.Points(geometry,starsMaterial);scene.add(stars);world.push(stars);
+      instances(new THREE.BoxGeometry(2,7,2).translate(0,3,0),material(s.stone,.4,.3),trunks);
+    }
+    const particles=[];for(let i=0;i<140;i++)particles.push((Math.random()-.5)*30,Math.random()*8,(Math.random()-.5)*32);
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(particles,3));
+    const particleMaterial=new THREE.PointsMaterial({color:s.accent,size:.1,transparent:true,opacity:.65,depthWrite:false});transientMaterials.push(particleMaterial);
+    motes=new THREE.Points(geometry,particleMaterial);scene.add(motes);world.push(motes);
+  }
+  // Batch immutable architecture by material; mobile Low avoids hundreds of tiny draws.
+  function batchArchitecture() {
+    const groups = new Map();
+    world.forEach(function(object) {
+      if(!object.isMesh || object.isInstancedMesh || object.userData.keepDynamic || object.userData.extraDetail!==undefined)return;
+      const key=object.material.uuid;
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(object);
+    });
+    groups.forEach(function(objects) {
+      if(objects.length<2)return;
+      const geometries=objects.map(function(object){object.updateMatrix();return object.geometry.clone().applyMatrix4(object.matrix);});
+      const geometry=mergeGeometries(geometries,false);
+      geometries.forEach(function(item){item.dispose();});
+      if(!geometry)return;
+      const mesh=new THREE.Mesh(geometry,objects[0].material);mesh.receiveShadow=true;
+      objects.forEach(function(object){scene.remove(object);object.geometry.dispose();const index=world.indexOf(object);if(index>=0)world.splice(index,1);});
+      scene.add(mesh);world.push(mesh);
+    });
+  }
+  function addPickup(x,z,type) {
+    const mat=material(type==='ammo'?0x8bc9ae:stages[stage].accent,.35,.3);
+    mat.emissive.setHex(type==='ammo'?0x2e7253:stages[stage].accent);mat.emissiveIntensity=.35;
+    const mesh=new THREE.Mesh(type==='ammo'?new THREE.BoxGeometry(.65,.45,.45):new THREE.OctahedronGeometry(.34),mat);
+    mesh.position.set(x,type==='ammo'?.35:1,z);scene.add(mesh);
+    pickups.push({mesh:mesh,x:x,z:z,type:type,got:false});
+  }
+  function buildStage() {
+    clearStage();portalOpen=false;attackCooldown=0;damageCooldown=1;dodgeTime=0;reloadT=0;keys={};vy=0;
+    const s=stages[stage];scene.background.setHex(s.sky);scene.fog.color.setHex(s.fog);
+    const ground=material(s.ground);ground.map=noise().clone();ground.map.repeat.set(6,22);ground.map.needsUpdate=true;
+    const stone=material(s.stone),accent=material(s.accent,.55,.25);
+    box(19,.7,levelLength,ground,0,-.4,-27);
+    for(let z=2;z>-62;z-=7) [-1,1].forEach(function(side){box(1.2,2.4,1.3,stone,side*8.5,1,z);box(1.6,.28,1.6,accent,side*8.5,2.35,z);});
+    for(let i=0;i<12;i++){const rock=sphere(.4+Math.random()*.5,stone,(i%2?1:-1)*(5.8+Math.random()),.25,-5-i*4.5);rock.scale.y=.8;rock.userData.extraDetail=(i%3)/3;}
+    box(1,7,1.2,accent,-4.8,3,-55);box(1,7,1.2,accent,4.8,3,-55);box(10,1.1,1.5,accent,0,6.3,-55);
+    const fireMat=material(0xffa34e);fireMat.emissive.setHex(0xffa34e);fireMat.emissiveIntensity=2;
+    for(let z=-9;z>-52;z-=12)[-1,1].forEach(function(side){cylinder(.09,.13,.9,stone,side*7.3,1.5,z);sphere(.17,fireMat,side*7.3,2.1,z);});
+    buildScenery(s);
+    for(let i=0;i<1+(stage>1?1:0);i++){
+      const wz=-25-i*12;box(11.8,3.2,1.2,stone,0,1.6,wz);box(12,.28,1.5,accent,0,3.25,wz);
+      for(let k=0;k<5;k++)box(.65,.11,.2,accent,0,.55+k*.5,wz+.68);
+      walls.push({x:0,z:wz,w:11.8,d:1.2,top:3.2});
+    }
+    const seq=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));const temp=seq[i];seq[i]=seq[j];seq[j]=temp;}
+    const pylons=[],colors=[0xe45143,0x4ca9ee,0xf2cc5c];
+    for(let i=0;i<3;i++){
+      cylinder(.45,.65,1.25,stone,(i-1)*3.6,.62,-17);
+      const runeMat=material(colors[i],.25,.25);runeMat.emissive.setHex(colors[i]);runeMat.emissiveIntensity=.2;
+      const rune=worldMesh(new THREE.OctahedronGeometry(.42),runeMat,(i-1)*3.6,1.65,-17);rune.userData.keepDynamic=true;pylons.push(rune);
+      // Each pedestal also has a different mark, so the sequence is not color-only.
+      for(let mark=0;mark<=i;mark++)box(.13,.28,.06,accent,(i-1)*3.6+(mark-i/2)*.2,.78,-16.42);
+    }
+    puz={ps:pylons,seq:seq,step:0,t:0,done:false,z:-17};
+    const barrierMat=material(s.accent,.4,.3);barrierMat.emissive.setHex(s.accent);barrierMat.emissiveIntensity=.35;
+    const barrierMesh=new THREE.Group();barrierMesh.position.set(0,0,-43);
+    const bars=new THREE.InstancedMesh(new THREE.BoxGeometry(.4,6.5,.5),barrierMat,15);const barMatrix=new THREE.Matrix4();for(let i=-7;i<=7;i++){barMatrix.makeTranslation(i,3.25,0);bars.setMatrixAt(i+7,barMatrix);}barrierMesh.add(bars);
+    const cross=new THREE.Mesh(new THREE.BoxGeometry(16,1,.7),barrierMat);cross.position.y=5.5;barrierMesh.add(cross);scene.add(barrierMesh);
+    barrier={mesh:barrierMesh,x:0,z:-43,w:18,d:.6,top:8,open:0};
+    player=makeCharacter(hero==='f'?'explorer-female':'explorer-male',1,hero==='f'?0x5b3b4d:0x34483f,false);
+    player.position.set(0,0,4);scene.add(player);
+    for(let i=0;i<3+stage;i++){
+      const z=-10-i*8,x=(i%2?1:-1)*3.2,mesh=new THREE.Group();
+      const base=new THREE.Mesh(new THREE.BoxGeometry(2,.12,2),material(0x2a2622));mesh.add(base);
+      const spikes=new THREE.InstancedMesh(new THREE.ConeGeometry(.1,.65,5),material(0xb8b2a2,.4,.5),9),spikeMatrix=new THREE.Matrix4();for(let n=0;n<9;n++){spikeMatrix.makeTranslation((n%3-1)*.65,0,(Math.floor(n/3)-1)*.65);spikes.setMatrixAt(n,spikeMatrix);}spikes.position.y=-.35;mesh.add(spikes);
+      mesh.position.set(x,.02,z);scene.add(mesh);traps.push({mesh:mesh,x:x,z:z,t:i*.6,phase:0});
+    }
+    for(let i=0;i<4+stage;i++){
+      const z=-11-i*5.2,mesh=makeCharacter(s.enemyModel,1,0x555744,false);mesh.position.set((i%2?1:-1)*4,0,z);scene.add(mesh);
+      enemies.push({mesh:mesh,hp:stage===0?34:42,speed:1.1+stage*.14,attack:.7,dead:false,windup:0,ranged:stage===1||stage===3,age:0});
+    }
+    addPickup(-2.8,-14,'relic');addPickup(2.8,-32,'relic');addPickup(-2.8,-48,'relic');addPickup(2,-7,'ammo');addPickup(-3,-34,'ammo');
+    const bossMesh=makeCharacter(s.bossModel,[1.6,1.6,1.75,1.85][stage],s.stone,true);bossMesh.position.set(0,0,-50);scene.add(bossMesh);
+    boss={mesh:bossMesh,hp:[150,190,230,280][stage],max:[150,190,230,280][stage],attack:1.2,dead:false,windup:0,age:0,intro:false};
+    gate=new THREE.Group();gate.position.set(0,0,-58);
+    const gateMat=material(s.accent,.3,.5);gateMat.emissive.setHex(s.accent);gateMat.emissiveIntensity=.2;
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.18,8,28),gateMat);ring.position.y=2.2;gate.add(ring);
+    const core=new THREE.Mesh(new THREE.OctahedronGeometry(.75),gateMat);core.position.y=2.2;gate.add(core);scene.add(gate);
+    $('bossName').textContent=s.boss.toUpperCase();$('bossui').classList.remove('hidden');$('bossui').style.opacity='.35';
+    $('chapter').textContent='Chapter '+['I','II','III','IV'][stage]+' · '+s.name;
+    $('ctitle').innerHTML='<small>CHAPTER '+['I','II','III','IV'][stage]+' · '+s.zone+'</small>'+s.name;
+    $('cine').classList.remove('hidden');introT=2.8;camera.position.set(0,5.2,12);camera.lookAt(0,1.2,-1);
+    RBSfx.amb(stage);RBSfx.play('door');batchArchitecture();applyQuality();setObjective();updateHUD();
+  }
+  function setObjective() {
+    let text;
+    if(portalOpen)text='The guardian has fallen. Enter the glowing gate beyond the arena.';
+    else if(puz&&puz.done)text='The rune barrier is open. Climb the ruins, then defeat '+stages[stage].boss+'.';
+    else if(player&&player.position.z<-8)text='Watch the three flashing runes. USE each pedestal in the same order ('+(puz?puz.step:0)+'/3) to open the arena barrier.';
+    else text='Find the rune pedestals ahead. Their sequence opens the barrier to the guardian.';
+    if(text!==lastObjective){lastObjective=text;$('objectiveText').textContent=text;}
+  }
+  function updateHUD() {
+    $('ammo').textContent=(reloadT>0?'RELOADING':mag)+' / '+reserve;
+    $('healthbar').style.width=Math.max(0,health)+'%';$('staminabar').style.width=Math.max(0,stamina)+'%';$('reliccount').textContent=relics;
+    $('bossbar').style.width=(boss?Math.max(0,boss.hp/boss.max*100):0)+'%';setObjective();
+  }
+  function toast(text) {$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(lastToast);lastToast=setTimeout(function(){$('toast').classList.remove('show');},2200);}
+  function groundAt(x,z,y) {
+    for(let i=0;i<walls.length;i++){const w=walls[i];if(Math.abs(x-w.x)<w.w/2+.15&&Math.abs(z-w.z)<w.d/2+.15&&y>w.top-.5)return w.top;}
+    return 0;
+  }
+  function colliders(y) {
+    const result=walls.filter(function(w){return y<w.top-.25;});
+    if(barrier&&puz&&!puz.done)result.push(barrier);
+    return result;
+  }
+  function resolvePosition(x,z,radius,y) {
+    colliders(y).forEach(function(w) {
+      const nearestX=THREE.MathUtils.clamp(x,w.x-w.w/2,w.x+w.w/2),nearestZ=THREE.MathUtils.clamp(z,w.z-w.d/2,w.z+w.d/2);
+      const dx=x-nearestX,dz=z-nearestZ,d=Math.hypot(dx,dz);
+      if(d<radius){
+        if(d>.00001){x+=dx/d*(radius-d);z+=dz/d*(radius-d);}
+        else {const overlapX=w.w/2+radius-Math.abs(x-w.x),overlapZ=w.d/2+radius-Math.abs(z-w.z);if(overlapX<overlapZ)x=w.x+(x>=w.x?1:-1)*(w.w/2+radius);else z=w.z+(z>=w.z?1:-1)*(w.d/2+radius);}
+      }
+    });
+    return {x:THREE.MathUtils.clamp(x,-playerBounds,playerBounds),z:THREE.MathUtils.clamp(z,-58.5,5)};
+  }
+  function moveBody(mesh,dx,dz,radius) {
+    // Swept substeps stop a full dodge from tunnelling through a thin barrier.
+    const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.18));
+    for(let i=0;i<steps;i++){
+      const point=resolvePosition(mesh.position.x+dx/steps,mesh.position.z+dz/steps,radius,mesh.position.y);
+      mesh.position.x=point.x;mesh.position.z=point.z;
+    }
+  }
+  function clearLine(a,b) {
+    const dx=b.x-a.x,dz=b.z-a.z;
+    const obstruction=colliders(Math.min(a.y||0,b.y||0));
+    for(let i=0;i<obstruction.length;i++){
+      const w=obstruction[i];let near=0,far=1;
+      const axes=[[a.x,dx,w.x-w.w/2,w.x+w.w/2],[a.z,dz,w.z-w.d/2,w.z+w.d/2]];
+      for(let n=0;n<2;n++){const axis=axes[n];if(Math.abs(axis[1])<.00001){if(axis[0]<axis[2]||axis[0]>axis[3]){near=2;break;}}else{let t1=(axis[2]-axis[0])/axis[1],t2=(axis[3]-axis[0])/axis[1];if(t1>t2){const tmp=t1;t1=t2;t2=tmp;}near=Math.max(near,t1);far=Math.min(far,t2);}}
+      if(near<=far&&far>0&&near<1)return false;
+    }
+    return true;
+  }
+  function tryClimb() {
+    if(climb||!player||player.position.y>.5)return false;
+    for(let i=0;i<walls.length;i++){
+      const w=walls[i],side=player.position.z>=w.z?1:-1,dz=Math.abs(player.position.z-w.z)-w.d/2;
+      if(Math.abs(player.position.x-w.x)<w.w/2&&dz<1.4&&dz>=0){climb={wall:w,t:0,z0:player.position.z,side:side};animate(player,'Jump',1.35);RBSfx.play('jump');toast('CLIMBING — MOVE FORWARD FROM THE LEDGE');return true;}
+    }
+    return false;
+  }
+  function pylon(index) {
+    if(!puz||puz.done)return;
+    if(index===puz.seq[puz.step]){
+      puz.step++;RBSfx.play('relic');toast('RUNE '+puz.step+' / 3');
+      if(puz.step===3){puz.done=true;relics+=3;reserve+=12;health=Math.min(100,health+30);toast('RUNE BARRIER OPEN — VAULT REWARD CLAIMED');RBSfx.play('door');saveGame(false);}
+    }else{puz.step=0;RBSfx.play('hurt');toast('SEQUENCE RESET — WATCH THE FLASHES');health=Math.max(1,health-6);}
+    updateHUD();
+  }
+  function interact() {
+    if(!active||introT>.1)return;
+    if(puz&&!puz.done){for(let i=0;i<3;i++)if(Math.hypot(player.position.x-puz.ps[i].position.x,player.position.z-puz.z)<2){pylon(i);return;}}
+    const near=pickups.find(function(p){return !p.got&&Math.hypot(player.position.x-p.x,player.position.z-p.z)<2;});
+    if(near){near.got=true;scene.remove(near.mesh);if(near.type==='ammo'){reserve+=18;toast('AMMUNITION +18');RBSfx.play('reload');}else{relics++;toast('ANCIENT RELIC RECOVERED');RBSfx.play('relic');}updateHUD();return;}
+    if(tryClimb())return;
+    if(portalOpen&&player.position.z<-54){finish(true);return;}
+    toast(puz&&!puz.done?'SOLVE THE RUNES TO OPEN THE ARENA':portalOpen?'APPROACH THE GLOWING GATE':'DEFEAT THE GUARDIAN');
+  }
+  function impact(position,color) {
+    if(bursts.length>=qualityProfiles[cfg.q].particles/7)return;
+    const count=cfg.q==='low'?4:cfg.q==='medium'?8:12,positions=[],velocities=[];
+    for(let i=0;i<count;i++){positions.push(0,0,0);velocities.push((Math.random()-.5)*3,Math.random()*3,(Math.random()-.5)*3);}
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    const mat=new THREE.PointsMaterial({color:color,size:.09,transparent:true,opacity:1});
+    const mesh=new THREE.Points(geometry,mat);mesh.position.copy(position);mesh.position.y+=1.1;scene.add(mesh);bursts.push({mesh:mesh,velocity:velocities,t:.5});
+  }
+  function hitEnemy(enemy,amount) {
+    if(enemy.dead)return;enemy.hp-=amount*[1.3,1,.8][diff];RBSfx.play('hit');impact(enemy.mesh.position,stages[stage].accent);animate(enemy.mesh,'Hit',.3);
+    if(enemy.hp<=0){enemy.dead=true;enemy.mesh.userData.dead=true;animate(enemy.mesh,'Death',1.3);enemy.age=0;reserve+=4;relics++;RBSfx.play('die');toast('GUARDIAN MINION DEFEATED');}
+    updateHUD();
+  }
+  function hitBoss(amount) {
+    if(!boss||boss.dead||!puz.done)return;
+    boss.hp-=amount*[1.25,1,.85][diff];RBSfx.play('bosshit');impact(boss.mesh.position,stages[stage].accent);animate(boss.mesh,'Hit',.28);
+    if(boss.hp<=0){boss.dead=true;boss.mesh.userData.dead=true;animate(boss.mesh,'Death',1.6);boss.age=0;portalOpen=true;gate.userData.open=true;RBSfx.play('bossdown');toast('THE GUARDIAN HAS FALLEN — ENTER THE GATE');}
+    updateHUD();
+  }
+  function attack() {
+    if(!active||introT>.1||attackCooldown>0||stamina<7)return;
+    attackCooldown=.52;stamina=Math.max(0,stamina-7);animate(player,'Attack',.46);RBSfx.play('swing');
+    enemies.forEach(function(enemy){if(!enemy.dead&&Math.hypot(enemy.mesh.position.x-player.position.x,enemy.mesh.position.z-player.position.z)<2.55&&Math.abs(player.position.y-enemy.mesh.position.y)<2&&clearLine(player.position,enemy.mesh.position))hitEnemy(enemy,22);});
+    if(boss&&!boss.dead&&Math.hypot(boss.mesh.position.x-player.position.x,boss.mesh.position.z-player.position.z)<3.6&&clearLine(player.position,boss.mesh.position))hitBoss(22);
+    updateHUD();
+  }
+  function shoot() {
+    if(!active||introT>.1||attackCooldown>0||reloadT>0)return;
+    if(mag<=0){RBSfx.play('empty');reload();return;}
+    mag--;attackCooldown=.27;animate(player,'Shoot',.25);RBSfx.play('shot');
+    const fx=Math.sin(player.rotation.y),fz=-Math.cos(player.rotation.y);let best=null,bestDistance=23;
+    function target(mesh,item){const dx=mesh.position.x-player.position.x,dz=mesh.position.z-player.position.z,d=Math.hypot(dx,dz);if(d<bestDistance&&(dx*fx+dz*fz)/(d||1)>.7&&clearLine(player.position,mesh.position)){bestDistance=d;best=item;}}
+    enemies.forEach(function(enemy){if(!enemy.dead)target(enemy.mesh,{enemy:enemy});});
+    if(boss&&!boss.dead&&puz.done)target(boss.mesh,{boss:true});
+    if(best){if(best.enemy)hitEnemy(best.enemy,19);else hitBoss(12);}
+    updateHUD();
+  }
+  function reload() {if(!active||reloadT>0||mag>=12||reserve<=0)return;reloadT=1.3;animate(player,"Reload",1.3);RBSfx.play('reload');toast('RELOADING');updateHUD();}
+  function jump() {if(!active||introT>.1||climb||player.position.y>groundAt(player.position.x,player.position.z,player.position.y)+.05||stamina<8)return;if(tryClimb())return;vy=7.4;stamina-=8;animate(player,'Jump',.65);RBSfx.play('jump');}
+  function dodge() {if(!active||introT>.1||stamina<16||dodgeTime>0||climb)return;stamina-=16;dodgeTime=.4;RBSfx.play('dodge');animate(player,'Run',.4);moveBody(player,Math.sin(player.rotation.y)*1.1,-Math.cos(player.rotation.y)*1.1,.35);}
+  function damagePlayer(amount) {
+    if(!active||damageCooldown>0||dodgeTime>0||climb||player.position.y-groundAt(player.position.x,player.position.z,player.position.y)>1.1)return;
+    health=Math.max(0,health-Math.round(amount*[.6,1,1.5][diff]));damageCooldown=.8;animate(player,'Hit',.25);RBSfx.play('hurt');impact(player.position,0xcf6a52);updateHUD();
+    if(health<=0){player.userData.dead=true;animate(player,'Death',1.2);finish(false);}
+  }
+  function enemyStep(enemy,dt,isBoss) {
+    if(enemy.dead){enemy.age+=dt;tickAnimation(enemy.mesh,dt,0);if(enemy.age>2.4)enemy.mesh.visible=false;return;}
+    if(isBoss&&(!puz.done||player.position.z>-43.8)){tickAnimation(enemy.mesh,dt,0);return;}
+    const mesh=enemy.mesh,dx=player.position.x-mesh.position.x,dz=player.position.z-mesh.position.z,d=Math.hypot(dx,dz);
+    enemy.attack-=dt;
+    const range=isBoss?2.85:enemy.ranged?8:1.65;
+    let moved=0;
+    if(d>range||!clearLine(mesh.position,player.position)){
+      let targetX=player.position.x,targetZ=player.position.z;
+      // A short steering detour takes ground enemies around either edge of a climbable wall.
+      for(let i=0;i<walls.length;i++){
+        const w=walls[i];if((mesh.position.z-w.z)*(player.position.z-w.z)<0&&Math.abs(mesh.position.x-w.x)<w.w/2+.7){const side=mesh.position.x>=0?1:-1;targetX=w.x+side*(w.w/2+.85);targetZ=mesh.position.z;break;}
+      }
+      const tx=targetX-mesh.position.x,tz=targetZ-mesh.position.z,length=Math.hypot(tx,tz)||1;
+      const speed=isBoss?(.85+stage*.12):enemy.speed;
+      const oldX=mesh.position.x,oldZ=mesh.position.z;
+      moveBody(mesh,tx/length*speed*dt,tz/length*speed*dt,isBoss?.75:.38);
+      moved=Math.hypot(mesh.position.x-oldX,mesh.position.z-oldZ)/dt;
+      if(moved>.02){const angle=Math.atan2(tx,-tz);mesh.rotation.y+=Math.atan2(Math.sin(angle-mesh.rotation.y),Math.cos(angle-mesh.rotation.y))*Math.min(1,dt*9);}
+    }else if(enemy.attack<=0){
+      enemy.attack=isBoss?2.1:enemy.ranged?2.3:1.5;enemy.windup=isBoss?.65:.3;animate(mesh,enemy.ranged&&!isBoss?'Shoot':'Attack',isBoss?.9:.6);
+      if(isBoss)toast(stage===2?'GUARDIAN SLAM — JUMP OR DODGE':'GUARDIAN STRIKE — DODGE');
+    }
+    if(enemy.windup>0){enemy.windup-=dt;if(enemy.windup<=0&&clearLine(mesh.position,player.position)){
+      if(isBoss){RBSfx.play('bossatk');impact(mesh.position,stages[stage].accent);if(d<4.8)damagePlayer(14+stage*3);}
+      else if(enemy.ranged){RBSfx.play('shot',THREE.MathUtils.clamp(dx/10,-1,1),.5);if(d<10)damagePlayer(6+stage);}
+      else{RBSfx.play('swing');if(d<2.5)damagePlayer(7+stage*2);}
+    }}
+    tickAnimation(mesh,dt,moved);
+  }
+  function update(dt) {
+    if(introT>0){introT-=dt;const k=introT;camera.position.set(player.position.x+Math.sin(k*.9)*7,2.4+k*1.3,player.position.z+10-k*1.4);camera.lookAt(player.position.x,1.3,player.position.z-5);actors.forEach(function(actor){tickAnimation(actor,dt,0);});if(introT<=0)$('cine').classList.add('hidden');return;}
+    attackCooldown=Math.max(0,attackCooldown-dt);damageCooldown=Math.max(0,damageCooldown-dt);dodgeTime=Math.max(0,dodgeTime-dt);
+    stamina=Math.min(100,stamina+dt*7);autosaveT+=dt;
+    let x=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),z=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);
+    const length=Math.hypot(x,z)||1;x/=length;z/=length;
+    const running=keys.Shift&&stamina>1;
+    const speed=climb?0:running?6.8:4.0;
+    if(running&&(x||z))stamina=Math.max(0,stamina-dt*18);
+    const oldX=player.position.x,oldZ=player.position.z;
+    if(!climb)moveBody(player,x*speed*dt,z*speed*dt,.35);
+    const moved=Math.hypot(player.position.x-oldX,player.position.z-oldZ)/dt;
+    if(x||z){const angle=Math.atan2(x,-z);player.rotation.y+=Math.atan2(Math.sin(angle-player.rotation.y),Math.cos(angle-player.rotation.y))*Math.min(1,dt*14);stepT-=dt;
+      if(stepT<=0&&player.position.y<groundAt(player.position.x,player.position.z,player.position.y)+.05&&moved>.3){RBSfx.play(stage===0?'stepj':'step',0,running?1.1:.7);stepT=running?.27:.42;}}
+    else stepT=0;
+    const ground=groundAt(player.position.x,player.position.z,player.position.y);
+    if(!climb&&(vy!==0||player.position.y>ground+.001)){vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=ground){player.position.y=ground;if(vy<-4)RBSfx.play('land');vy=0;}}
+    if(climb){climb.t+=dt/1.25;const k=Math.min(1,climb.t);player.position.y=climb.wall.top*Math.min(1,k/.8);player.position.z=climb.z0+(climb.wall.z-climb.z0)*Math.max(0,(k-.6)/.4);player.rotation.y=climb.side>0?0:Math.PI;if(k>=1){climb=null;vy=0;RBSfx.play('land');}}
+    if(reloadT>0){reloadT=Math.max(0,reloadT-dt);if(reloadT===0){const number=Math.min(12-mag,reserve);mag+=number;reserve-=number;}}
+    if(keys.KeyF)shoot();if(keys.Space)attack();
+    tickAnimation(player,dt,moved);
+    enemies.forEach(function(enemy){enemyStep(enemy,dt,false);});
+    if(boss){enemyStep(boss,dt,true);if(puz.done&&player.position.z<-44&&!boss.intro){boss.intro=true;RBSfx.play('bossintro');toast(stages[stage].boss.toUpperCase()+' AWAKENS');}$('bossui').style.opacity=puz.done&&player.position.z<-42?'1':'.35';}
+    pickups.forEach(function(p){if(!p.got){p.mesh.rotation.y+=dt*1.3;if(p.type!=='ammo')p.mesh.position.y=1+Math.sin(performance.now()*.002+p.z)*.15;}});
+    if(puz&&!puz.done){puz.t+=dt;const local=puz.t%5.8,lit=local<2.7?puz.seq[Math.floor(local/.9)]:-1;puz.ps.forEach(function(rune,i){rune.material.emissiveIntensity=(i===lit||puz.seq.indexOf(i)<puz.step)?1.8:.15;rune.rotation.y+=dt;});}
+    if(barrier&&puz.done){barrier.open=Math.min(1,barrier.open+dt);barrier.mesh.position.y=-7*barrier.open;if(barrier.open>=1)barrier.mesh.visible=false;}
+    if(motes){motes.position.set(player.position.x,0,player.position.z);motes.rotation.y+=dt*.04;}
+    traps.forEach(function(trap){trap.t=(trap.t+dt)%3;const phase=trap.t<1.4?0:trap.t<2?1:2;trap.mesh.children.forEach(function(child,i){if(i)child.position.y=phase===0?-.35:phase===1?-.12:.3;});trap.mesh.children[0].material.emissive.setHex(phase===1?0x701510:0);const d=Math.hypot(player.position.x-trap.x,player.position.z-trap.z);if(phase===2&&trap.phase!==2&&d<18)RBSfx.play('trap',(trap.x-player.position.x)/12,1-d/20);trap.phase=phase;if(phase===2&&player.position.y<.7&&d<1.15)damagePlayer(10);});
+    for(let i=bursts.length-1;i>=0;i--){const burst=bursts[i];burst.t-=dt;const attribute=burst.mesh.geometry.attributes.position;for(let n=0;n<attribute.count;n++){attribute.array[n*3]+=burst.velocity[n*3]*dt;attribute.array[n*3+1]+=burst.velocity[n*3+1]*dt;attribute.array[n*3+2]+=burst.velocity[n*3+2]*dt;burst.velocity[n*3+1]-=6*dt;}attribute.needsUpdate=true;burst.mesh.material.opacity=burst.t*2;if(burst.t<=0){scene.remove(burst.mesh);burst.mesh.geometry.dispose();burst.mesh.material.dispose();bursts.splice(i,1);}}
+    RBSfx.tick(dt);
+    camera.position.x=THREE.MathUtils.lerp(camera.position.x,player.position.x*.6,dt*4);
+    camera.position.z=THREE.MathUtils.lerp(camera.position.z,player.position.z+8.3,dt*4);
+    camera.position.y=THREE.MathUtils.lerp(camera.position.y,5.3+player.position.y*.65,dt*3);
+    camera.lookAt(player.position.x*.65,1.3+player.position.y*.5,player.position.z-3.8);
+    sun.position.set(player.position.x-8,16,player.position.z+9);sun.target.position.set(player.position.x,0,player.position.z-8);
+    gate.rotation.y+=dt*.3;
+    if(portalOpen&&player.position.z<-55){finish(true);updateHUD();return;}
+    if(autosaveT>20){autosaveT=0;saveGame(false);}
+    updateHUD();
+  }
+  function loop() {
+    requestAnimationFrame(loop);if(!renderer)return;
+    renderAccumulator+=Math.min(clock.getDelta(),.1);
+    if(renderAccumulator<1/qualityProfiles[cfg.q].fps-.001)return;
+    const dt=Math.min(renderAccumulator,.08);renderAccumulator=0;
+    if(active)update(dt);
+    else if(player&&player.userData.dead)actors.forEach(function(actor){if(actor.userData.actor)actor.userData.actor.update(dt,0);});
+    renderer.render(scene,camera);
+  }
+  function start(chapter,checkpoint) {
+    RBSfx.unlock();RBSfx.hold(false);RBSfx.play('ui');if(!renderer)init();
+    stage=typeof chapter==='number'?THREE.MathUtils.clamp(chapter|0,0,3):0;
+    health=100;stamina=100;relics=0;mag=12;reserve=36;reloadT=0;
+    buildStage();
+    if(checkpoint){
+      relics=Math.max(0,checkpoint.relics|0);
+      if(checkpoint.version===2&&!checkpoint.chapterComplete){
+        health=THREE.MathUtils.clamp(checkpoint.health||100,1,100);mag=THREE.MathUtils.clamp(checkpoint.mag===undefined?12:checkpoint.mag,0,12);reserve=Math.max(0,checkpoint.reserve|0);
+        if(checkpoint.runes&&Array.isArray(checkpoint.runes.sequence)&&checkpoint.runes.sequence.length===3&&new Set(checkpoint.runes.sequence).size===3&&checkpoint.runes.sequence.every(function(n){return n===0||n===1||n===2;})){puz.seq=checkpoint.runes.sequence.slice();puz.step=THREE.MathUtils.clamp(checkpoint.runes.step|0,0,2);}
+        if(checkpoint.puzzle){puz.done=true;puz.step=3;barrier.open=1;barrier.mesh.visible=false;}
+        if(checkpoint.position&&Array.isArray(checkpoint.position)){const p=checkpoint.position;if(p.length>=3&&p.every(Number.isFinite)){const safe=resolvePosition(p[0],p[2],.35,p[1]);player.position.set(safe.x,Math.max(0,p[1]),safe.z);}}
+        if(Array.isArray(checkpoint.pickups))pickups.forEach(function(item,index){if(checkpoint.pickups[index]){item.got=true;scene.remove(item.mesh);}});
+        if(Array.isArray(checkpoint.enemies))enemies.forEach(function(enemy,index){const old=checkpoint.enemies[index];if(!old)return;enemy.hp=Number.isFinite(old.hp)?old.hp:enemy.hp;enemy.dead=!!old.dead;enemy.mesh.userData.dead=enemy.dead;if(enemy.dead){animate(enemy.mesh,'Death',1.2);enemy.mesh.visible=false;enemy.age=3;}if(Array.isArray(old.position)&&old.position.length===3&&old.position.every(Number.isFinite))enemy.mesh.position.fromArray(old.position);});
+        if(checkpoint.boss){const old=checkpoint.boss;boss.hp=Number.isFinite(old.hp)?old.hp:boss.hp;boss.dead=!!old.dead;boss.mesh.userData.dead=boss.dead;if(boss.dead){animate(boss.mesh,'Death',1.5);boss.mesh.visible=false;boss.age=3;portalOpen=true;gate.userData.open=true;}if(Array.isArray(old.position)&&old.position.length===3&&old.position.every(Number.isFinite))boss.mesh.position.fromArray(old.position);}
+      }
+    }
+    document.body.classList.remove('menu-open');$('menu').classList.add('hidden');$('pause').classList.add('hidden');$('result').classList.add('hidden');$('touch').classList.remove('hidden');active=true;paused=false;autosaveT=0;
+    updateHUD();toast('EXPEDITION BEGINS');saveGame(false);
+  }
+  function finish(win) {
+    lastWon=win;active=false;keys={};RBSfx.play(win?'win':'fail');if(win)saveGame(true);
+    $('touch').classList.add('hidden');$('result').classList.remove('hidden');$('bossui').classList.add('hidden');
+    $('resulttag').textContent=win?'GUARDIAN DEFEATED':'EXPEDITION FAILED';
+    $('resulttitle').innerHTML=win?(stage===3?'KINGDOM <span>RECLAIMED</span>':'SEAL <span>BROKEN</span>'):'LOST <span>IN THE RUINS</span>';
+    $('resultsub').textContent=win?(stage===3?'The Lost Kingdom has revealed its final secret.':'A new passage opens beyond the guardian.'):'The kingdom keeps its secrets.';
+    $('resulttext').textContent=win?(stage===3?'You survived all four chapters and claimed the Lost Kingdom.':'The next chapter is unlocked and your progress has been saved.'):'Regroup, recover your strength, and try again. Watch the guardian wind-up and dodge its strike.';
+    $('next').textContent=win?(stage===3?'Play again':'Enter next chapter'):'Retry chapter';$('retry').classList.add('hidden');
+  }
+  function saveGame(chapterComplete) {
+    if(!player||health<=0)return;
+    const nextStage=chapterComplete?Math.min(stage+1,3):stage;
+    unlocked=Math.max(unlocked,nextStage);
+    saved={version:2,stage:nextStage,unlocked:unlocked,relics:relics,hero:hero,diff:diff,chapterComplete:!!chapterComplete,health:chapterComplete?100:health,mag:mag,reserve:reserve,position:[player.position.x,player.position.y,player.position.z],puzzle:!!(puz&&puz.done),runes:puz?{sequence:puz.seq.slice(),step:puz.step}:null,pickups:pickups.map(function(p){return p.got;}),enemies:enemies.map(function(e){return {hp:e.hp,dead:e.dead,position:e.mesh.position.toArray()};}),boss:boss?{hp:boss.hp,dead:boss.dead,position:boss.mesh.position.toArray()}:null};
+    try{localStorage.setItem('dom-rb-save',JSON.stringify(saved));}catch(error){}
+    $('cont').style.display='';
+  }
+  function pause() {if(!active)return;saveGame(false);active=false;paused=true;keys={};$('pause').classList.remove('hidden');$('touch').classList.add('hidden');RBSfx.hold(true);}
+  function resume() {$('pause').classList.add('hidden');RBSfx.hold(false);RBSfx.unlock();if($('menu').classList.contains('hidden')&&$('result').classList.contains('hidden')){active=true;paused=false;$('touch').classList.remove('hidden');}}
+  function exit() {if(active||paused)saveGame(false);try{if(window.DOMMusic)DOMMusic.stop();}catch(error){}RBSfx.hold(true);location.href='../index.html';}
+  function musicLevel() {try{if(window.DOMMusic&&DOMMusic.setVolume)DOMMusic.setVolume(Math.min(1,cfg.u*cfg.m/.8));}catch(error){}}
+  function applyCfg() {RBSfx.master=cfg.m;RBSfx.vol=cfg.s;RBSfx.on=cfg.on;RBSfx.apply();musicLevel();applyQuality();try{localStorage.setItem('dom-rb-cfg',JSON.stringify(cfg));}catch(error){}}
+  function pick() {document.querySelectorAll('[data-hero]').forEach(function(button){button.classList.toggle('sel',button.dataset.hero===hero);});document.querySelectorAll('[data-diff]').forEach(function(button){button.classList.toggle('sel',+button.dataset.diff===diff);});try{localStorage.setItem('dom-rb-pick',JSON.stringify({hero:hero,diff:diff}));}catch(error){}}
+  function keyAction(code) {
+    if(code==='Space'||code==='KeyJ')attack();if(code==='KeyE'||code==='Enter')interact();if(code==='Shift'||code==='ShiftLeft'||code==='ShiftRight')dodge();
+    if(code==='KeyF')shoot();if(code==='KeyR')reload();if(code==='KeyC')jump();if(code==='Escape'||code==='KeyP'){if(active)pause();else if(!$('pause').classList.contains('hidden'))resume();}
+  }
+  window.addEventListener('keydown',function(event){if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(event.code)>=0)event.preventDefault();keys[event.code]=true;if(event.key==='Shift')keys.Shift=true;RBSfx.unlock();if(introT>.3){introT=.3;return;}if(!event.repeat)keyAction(event.code);});
+  window.addEventListener('keyup',function(event){keys[event.code]=false;if(event.key==='Shift')keys.Shift=false;});
+  window.addEventListener('blur',function(){keys={};if(active)pause();});
+  document.querySelectorAll('[data-key]').forEach(function(button){const code=button.dataset.key;
+    button.addEventListener('pointerdown',function(event){event.preventDefault();button.setPointerCapture(event.pointerId);keys[code]=true;button.classList.add('down');RBSfx.unlock();if(introT>.3){introT=.3;return;}keyAction(code);});
+    function release(event){event.preventDefault();keys[code]=false;button.classList.remove('down');}
+    button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
+  });
+  $('start').onclick=function(){start(0);};
+  $('cont').style.display=saved&&typeof saved.stage==='number'?'':'none';
+  $('cont').onclick=function(){if(saved){if(saved.hero==='f'||saved.hero==='m')hero=saved.hero;if(saved.diff>=0&&saved.diff<=2)diff=saved.diff;pick();start(saved.stage,saved);}};
+  $('next').onclick=function(){const keepRelics=relics;if(lastWon){start(stage===3?0:stage+1);if(stage!==0)relics=keepRelics;}else start(stage);updateHUD();saveGame(false);};
+  $('retry').onclick=function(){start(stage);};$('pretry').onclick=function(){start(stage);};
+  $('exit').onclick=$('back').onclick=$('pexit').onclick=exit;
+  $('pbtn').onclick=pause;$('resume').onclick=resume;
+  $('opts').onclick=function(){RBSfx.unlock();$('pause').classList.remove('hidden');};
+  $('how').onclick=function(){const text='WASD/arrows: move. Hold Shift: sprint; tap: dodge. C: jump. Space/J: strike. F: fire; R: reload. E: use/climb. Watch the three flashing runes, then use each in order to lower the arena barrier. Defeat the guardian and enter its gate. Green crates replenish ammunition.';$('helptext').textContent=text;$('helptext').style.display='block';};
+  document.querySelectorAll('[data-hero]').forEach(function(button){button.onclick=function(){hero=button.dataset.hero;pick();RBSfx.unlock();RBSfx.play('ui');};});
+  document.querySelectorAll('[data-diff]').forEach(function(button){button.onclick=function(){diff=+button.dataset.diff;pick();RBSfx.unlock();RBSfx.play('ui');};});
+  [['vm','m'],['vs','s'],['vmu','u']].forEach(function(pair){$(pair[0]).value=cfg[pair[1]]*100;$(pair[0]).oninput=function(){cfg[pair[1]]=+$(pair[0]).value/100;applyCfg();};});
+  $('von').checked=cfg.on;$('von').onchange=function(){cfg.on=$('von').checked;applyCfg();};
+  $('quality').value=cfg.q;$('quality').onchange=function(){cfg.q=$('quality').value;applyCfg();};
+  document.addEventListener('dommusicchange',musicLevel);
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&active)pause();});
+  window.addEventListener('pagehide',function(){if(active||paused)saveGame(false);try{if(window.DOMMusic)DOMMusic.stop();}catch(error){}RBSfx.hold(true);});
+  pick();applyCfg();
+
+  // The normal game never exposes mutable state. Browser tests opt in explicitly.
+  if(new URLSearchParams(location.search).get('test')==='1'){
+    window.__RBTest={
+      state:function(){return {active:active,paused:paused,stage:stage,hero:hero,difficulty:diff,health:health,stamina:stamina,ammo:mag,reserve:reserve,reload:reloadT,relics:relics,unlocked:unlocked,intro:introT,position:player?[player.position.x,player.position.y,player.position.z]:null,playerClip:player?player.userData.clip:null,playerSkinned:player?player.userData.loaded:false,boss:boss?{hp:boss.hp,max:boss.max,dead:boss.dead,position:[boss.mesh.position.x,boss.mesh.position.y,boss.mesh.position.z],model:boss.mesh.userData.model,clip:boss.mesh.userData.clip}:null,enemies:enemies.map(function(e){return {hp:e.hp,dead:e.dead,position:[e.mesh.position.x,e.mesh.position.y,e.mesh.position.z],model:e.mesh.userData.model,loaded:e.mesh.userData.loaded};}),walls:walls.map(function(w){return Object.assign({},w);}),barrier:barrier?{open:barrier.open,z:barrier.z}:null,portal:portalOpen,quality:cfg.q,pixelRatio:renderer?renderer.getPixelRatio():0,shadows:renderer?renderer.shadowMap.enabled:false,particles:motes?motes.geometry.drawRange.count:0,loadedModels:actors.filter(function(a){return a.userData.loaded;}).length,totalActors:actors.length,failedModels:failedModels.slice(),drawCalls:renderer?renderer.info.render.calls:0,triangles:renderer?renderer.info.render.triangles:0};},
+      teleport:function(x,y,z,yaw){if(player){player.position.set(x,y,z);player.rotation.y=yaw||0;vy=0;climb=null;}},
+      loadChapter:function(index){start(index);},
+      getPuzzle:function(){return puz?{sequence:puz.seq.slice(),step:puz.step,done:puz.done,positions:puz.ps.map(function(p){return[p.position.x,p.position.y,p.position.z];})}:null;},
+      skipIntro:function(){introT=0;$('cine').classList.add('hidden');},
+      placeEnemy:function(index,x,z){if(enemies[index])enemies[index].mesh.position.set(x,0,z);},
+      setHealth:function(value){health=THREE.MathUtils.clamp(value,1,100);updateHUD();},
+      clearKeys:function(){keys={};},
+      saved:function(){try{return JSON.parse(localStorage.getItem('dom-rb-save'));}catch(error){return null;}},
+      collision:function(x,z,radius,y){return resolvePosition(x,z,radius,y||0);}
+    };
+  }
+})();
+</script>
+
+</body></html>
